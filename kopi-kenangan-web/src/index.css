@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('/assets/fonts/Figtree-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('/assets/fonts/Figtree-SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('/assets/fonts/Figtree-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --kk-red: #D42C36;
+  --kk-red-dark: #B51F28;
+  --kk-red-soft: #FCEBEC;
+  --kk-caramel: #A67C52;
+  --kk-espresso: #3B2314;
+  --kk-mint-bg: #E6F4EA;
+  --kk-mint-text: #2E7D32;
+  --kk-teal: #2BB6A8;
+  --kk-surface: #F7F7F8;
+  --kk-border: #EAECEF;
+  --kk-text: #1D1D1F;
+  --kk-muted: #6E7179;
+}
+
+@layer base {
+  html, body {
+    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #FFFFFF;
+    color: var(--kk-text);
+    caret-color: var(--kk-red);
+  }
+
+  ::selection {
+    background-color: rgba(212, 44, 54, 0.16);
+    color: #1D1D1F;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--kk-red);
+    outline-offset: 2px;
+  }
+}
+
+/* Hide scrollbars for horizontal category tabs while keeping scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

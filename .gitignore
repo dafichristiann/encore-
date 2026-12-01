@@ -1,0 +1,24 @@
+# Environment secrets
+.env
+**/.env
+*.local
+
+# Dependencies & build outputs
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+**/dist-ssr/
+
+# Go binaries & logs
+*.exe
+*.log
+logs/
+
+# OS & Editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Course reference slides (local only)
+IMK - *.pdf

@@ -1,0 +1,18 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#BEDCF8"/>
+<path d="M14.5 17.5C14.5 15.8431 15.8431 14.5 17.5 14.5H30.5C32.1569 14.5 33.5 15.8431 33.5 17.5V26.3199C33.5 27.1155 33.1839 27.8786 32.6213 28.4412L28.4412 32.6213C27.8786 33.1839 27.1155 33.5 26.3199 33.5H17.5C15.8431 33.5 14.5 32.1569 14.5 30.5V17.5Z" fill="#4496E1" stroke="#2272BB" stroke-width="2"/>
+<mask id="path-4-inside-1" fill="white">
+<rect x="18.3" y="18" width="5" height="5" rx="0.666667"/>
+</mask>
+<rect x="18.3" y="18" width="5" height="5" rx="0.666667" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" mask="url(#path-4-inside-1)"/>
+<mask id="path-5-inside-2" fill="white">
+<rect x="18.3" y="24.5" width="5" height="5" rx="0.666667"/>
+</mask>
+<rect x="18.3" y="24.5" width="5" height="5" rx="0.666667" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" mask="url(#path-5-inside-2)"/>
+<mask id="path-6-inside-3" fill="white">
+<rect x="24.8" y="18" width="5" height="5" rx="0.666667"/>
+</mask>
+<rect x="24.8" y="18" width="5" height="5" rx="0.666667" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" mask="url(#path-6-inside-3)"/>
+<rect x="24.8" y="24.5" width="5" height="5" rx="0.666667" fill="white"/>
+<path d="M26.5 29.5C26.5 27.8431 27.8431 26.5 29.5 26.5H33.5L30.5 30.5L26.5 33.5V29.5Z" fill="#2272BB"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="1.3335" y="1.33334" width="2.66667" height="2.66667" rx="0.5" fill="#A07A2D" stroke="#A07A2D"/>
+<rect x="6.66699" y="1.33344" width="2.66667" height="2.66667" rx="0.5" fill="white" stroke="#E1B65F"/>
+<rect x="12" y="1.33344" width="2.66667" height="2.66667" rx="0.5" fill="white" stroke="#E1B65F"/>
+<rect x="1.3335" y="6.66666" width="2.66667" height="2.66667" rx="0.5" fill="white" stroke="#E1B65F"/>
+<rect x="6.66699" y="6.66656" width="2.66667" height="2.66667" rx="0.5" fill="#A07A2D" stroke="#A07A2D"/>
+<rect x="12" y="6.66656" width="2.66667" height="2.66667" rx="0.5" fill="white" stroke="#E1B65F"/>
+<rect x="1.3335" y="12" width="2.66667" height="2.66667" rx="0.5" fill="white" stroke="#E1B65F"/>
+<rect x="6.66699" y="12" width="2.66667" height="2.66667" rx="0.5" fill="white" stroke="#E1B65F"/>
+<rect x="12" y="12" width="2.66667" height="2.66667" rx="0.5" fill="#A07A2D" stroke="#A07A2D"/>
+<path d="M2.5 2.5L13.4602 13.4602" stroke="#DBA73E" stroke-linecap="round"/>
+</svg>
