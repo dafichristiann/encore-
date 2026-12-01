@@ -123,16 +123,16 @@ export const BerandaView: React.FC<Props> = ({
         >
           <div className="flex items-center gap-3">
             <div
-              className="w-10 h-10 rounded-xl text-white flex items-center justify-center shrink-0"
-              style={{ backgroundColor: 'var(--kk-red)' }}
+              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+              style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
             >
-              <Clock className="w-5 h-5" />
+              <Clock className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
               <div className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--kk-red)' }}>
                 Pesanan Aktif · #{activeOrder.pickup_code}
               </div>
-              <div className="font-bold text-sm text-[#1D1D1F]">
+              <div className="font-bold text-sm" style={{ color: 'var(--kk-text)' }}>
                 {activeOrder.status_title} @ {activeOrder.outlet_name}
               </div>
             </div>
@@ -151,13 +151,12 @@ export const BerandaView: React.FC<Props> = ({
             onNavigate('menu');
           }}
           className={`relative overflow-hidden rounded-2xl p-5 text-left border transition-all ${
-            orderMode === 'pickup' ? 'shadow-sm' : 'border-[#EAECEF] bg-white hover:border-[#A67C52]'
+            orderMode === 'pickup' ? 'shadow-sm' : 'hover:border-[#A67C52]'
           }`}
-          style={
-            orderMode === 'pickup'
-              ? { borderColor: 'var(--kk-red)', backgroundColor: 'var(--kk-red-soft)' }
-              : undefined
-          }
+          style={{
+            borderColor: orderMode === 'pickup' ? 'var(--kk-red)' : 'var(--kk-border)',
+            backgroundColor: orderMode === 'pickup' ? 'var(--kk-red-soft)' : 'var(--kk-card-bg)',
+          }}
         >
           <div className="relative z-10">
             <span
@@ -166,8 +165,10 @@ export const BerandaView: React.FC<Props> = ({
             >
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--kk-teal)' }} /> Tanpa Antre
             </span>
-            <h3 className="text-base md:text-lg font-bold text-[#1D1D1F]">Pickup</h3>
-            <p className="text-xs text-[#6E7179] mt-0.5">
+            <h3 className="text-base md:text-lg font-bold" style={{ color: 'var(--kk-text)' }}>
+              Pickup
+            </h3>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--kk-muted)' }}>
               Ambil langsung di {selectedStore.name} (~{selectedStore.waiting_time} mnt)
             </p>
           </div>
@@ -184,13 +185,12 @@ export const BerandaView: React.FC<Props> = ({
             onNavigate('menu');
           }}
           className={`relative overflow-hidden rounded-2xl p-5 text-left border transition-all ${
-            orderMode === 'dine_in' ? 'shadow-sm' : 'border-[#EAECEF] bg-white hover:border-[#A67C52]'
+            orderMode === 'dine_in' ? 'shadow-sm' : 'hover:border-[#A67C52]'
           }`}
-          style={
-            orderMode === 'dine_in'
-              ? { borderColor: 'var(--kk-red)', backgroundColor: 'var(--kk-red-soft)' }
-              : undefined
-          }
+          style={{
+            borderColor: orderMode === 'dine_in' ? 'var(--kk-red)' : 'var(--kk-border)',
+            backgroundColor: orderMode === 'dine_in' ? 'var(--kk-red-soft)' : 'var(--kk-card-bg)',
+          }}
         >
           <div className="relative z-10">
             <span
@@ -199,8 +199,12 @@ export const BerandaView: React.FC<Props> = ({
             >
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--kk-red)' }} /> Minum di Tempat
             </span>
-            <h3 className="text-base md:text-lg font-bold text-[#1D1D1F]">Dine In</h3>
-            <p className="text-xs text-[#6E7179] mt-0.5">Nikmati langsung di outlet {selectedStore.name}</p>
+            <h3 className="text-base md:text-lg font-bold" style={{ color: 'var(--kk-text)' }}>
+              Dine In
+            </h3>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--kk-muted)' }}>
+              Nikmati langsung di outlet {selectedStore.name}
+            </p>
           </div>
           <img
             src="/assets/images/icon_menu_dine_in.svg"
@@ -213,7 +217,9 @@ export const BerandaView: React.FC<Props> = ({
       {/* Menu Pilihan Hari Ini */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-bold text-[#1D1D1F]">Menu Terbaru & Favorit</h2>
+          <h2 className="text-lg font-bold" style={{ color: 'var(--kk-text)' }}>
+            Menu Terbaru & Favorit
+          </h2>
           <button
             onClick={() => onNavigate('menu')}
             className="text-xs font-bold hover:underline flex items-center gap-0.5"
@@ -228,7 +234,11 @@ export const BerandaView: React.FC<Props> = ({
             <div
               key={p.id}
               onClick={() => onSelectProduct(p)}
-              className="cursor-pointer rounded-2xl bg-[#FAFAFB] hover:bg-white border border-[#EAECEF] p-3.5 hover:shadow-md transition-all flex flex-col items-center text-center"
+              className="cursor-pointer rounded-2xl border p-3.5 hover:shadow-md transition-all flex flex-col items-center text-center"
+              style={{
+                backgroundColor: 'var(--kk-card-bg)',
+                borderColor: 'var(--kk-border)',
+              }}
             >
               <ProductCupVisual visual={p.visual} name={p.name} image={p.image} className="w-24 h-24 mb-2" />
               {p.badge && (
@@ -243,7 +253,9 @@ export const BerandaView: React.FC<Props> = ({
                   ★ {p.badge}
                 </span>
               )}
-              <div className="font-bold text-sm text-[#1D1D1F] line-clamp-1">{p.name}</div>
+              <div className="font-bold text-sm line-clamp-1" style={{ color: 'var(--kk-text)' }}>
+                {p.name}
+              </div>
               <div className="text-xs font-bold mt-1" style={{ color: 'var(--kk-red)' }}>
                 {formatRupiah(p.price)}
               </div>

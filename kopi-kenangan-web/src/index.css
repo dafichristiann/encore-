@@ -31,34 +31,71 @@
   --kk-red: #D42C36;
   --kk-red-dark: #B51F28;
   --kk-red-soft: #FCEBEC;
+  --kk-on-red: #FFFFFF;
   --kk-caramel: #A67C52;
   --kk-espresso: #3B2314;
   --kk-mint-bg: #E6F4EA;
   --kk-mint-text: #2E7D32;
-  --kk-teal: #2BB6A8;
+  --kk-on-mint: #FFFFFF;
+  --kk-teal: #0E7490;
+  --kk-teal-soft: #E0F2FE;
+  --kk-on-teal: #FFFFFF;
+  --kk-bg: #FFFFFF;
+  --kk-card-bg: #FFFFFF;
   --kk-surface: #F7F7F8;
   --kk-border: #EAECEF;
   --kk-text: #1D1D1F;
-  --kk-muted: #6E7179;
+  --kk-muted: #595D66;
+  --kk-icon: #1D1D1F;
 }
 
 @layer base {
   html, body {
     font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #FFFFFF;
+    background-color: var(--kk-bg);
     color: var(--kk-text);
     caret-color: var(--kk-red);
   }
 
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="color"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
   ::selection {
-    background-color: rgba(212, 44, 54, 0.16);
-    color: #1D1D1F;
+    background-color: var(--kk-red-soft);
+    color: var(--kk-text);
   }
 
   :focus-visible {
     outline: 2px solid var(--kk-red);
     outline-offset: 2px;
   }
+}
+
+html[data-high-contrast="true"] :focus-visible {
+  outline: 3px solid var(--kk-red);
+  outline-offset: 2px;
+}
+
+html[data-high-contrast="true"] a[href] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Hide scrollbars for horizontal category tabs while keeping scroll */

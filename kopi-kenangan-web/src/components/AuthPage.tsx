@@ -190,18 +190,22 @@ export const AuthPage: React.FC<Props> = ({
   const activeVouchers = vouchers.filter((v) => v.is_active !== false).slice(0, 2);
 
   const inputCls =
-    'w-full h-12 pl-11 pr-4 rounded-xl border border-[#D4D8E0] bg-white text-[15px] text-[#1D1D1F] placeholder:text-[#6E7179] focus:outline-none focus:border-[var(--kk-red)] focus:ring-2 focus:ring-[var(--kk-red)]/15 transition-colors';
+    'w-full h-12 pl-11 pr-4 rounded-xl border border-[var(--kk-border)] bg-[var(--kk-card-bg)] text-[15px] text-[var(--kk-text)] placeholder:text-[var(--kk-muted)] focus:outline-none focus:border-[var(--kk-red)] focus:ring-2 focus:ring-[var(--kk-red)]/15 transition-colors';
 
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--kk-bg)', color: 'var(--kk-text)' }}>
       {/* Dedicated Top Bar */}
-      <header className="sticky top-0 z-30 bg-white border-b border-[var(--kk-border)]">
+      <header
+        className="sticky top-0 z-30 border-b border-[var(--kk-border)]"
+        style={{ backgroundColor: 'var(--kk-card-bg)' }}
+      >
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-[72px] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 md:gap-5 min-w-0">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[var(--kk-border)] text-xs font-semibold text-[#1D1D1F] hover:bg-[#F7F7F8] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[var(--kk-border)] text-xs font-semibold transition-colors shrink-0"
+              style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
             >
               <ArrowLeft className="w-4 h-4" />
               <span>{backLabel}</span>
@@ -215,11 +219,17 @@ export const AuthPage: React.FC<Props> = ({
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F7F7F8] border border-[var(--kk-border)] text-xs">
+            <div
+              className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[var(--kk-border)] text-xs"
+              style={{ backgroundColor: 'var(--kk-surface)' }}
+            >
               <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--kk-red)' }} />
-              <span className="font-semibold text-[#1D1D1F]">{selectedStore.name}</span>
+              <span className="font-semibold" style={{ color: 'var(--kk-text)' }}>
+                {selectedStore.name}
+              </span>
               <span
-                className={`w-1.5 h-1.5 rounded-full ${isBackendOnline ? 'bg-[#2E7D32]' : 'bg-amber-500'}`}
+                className="w-1.5 h-1.5 rounded-full"
+                style={{ backgroundColor: isBackendOnline ? 'var(--kk-mint-text)' : '#B45309' }}
                 title={isBackendOnline ? 'Terhubung ke PostgreSQL' : 'Mode Offline'}
               />
             </div>
@@ -228,7 +238,8 @@ export const AuthPage: React.FC<Props> = ({
               type="button"
               onClick={onOpenColorVision}
               aria-label="Pengaturan Buta Warna & RGB"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--kk-border)] bg-white hover:bg-[#F7F7F8] text-xs font-semibold text-[#1D1D1F] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--kk-border)] text-xs font-semibold transition-colors"
+              style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
             >
               <Eye className="w-4 h-4" style={{ color: 'var(--kk-red)' }} />
               <span className="hidden sm:inline">Buta Warna</span>
@@ -439,8 +450,8 @@ export const AuthPage: React.FC<Props> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-12 rounded-xl font-bold text-sm text-white hover:opacity-95 transition-opacity disabled:opacity-60 mt-2"
-                  style={{ backgroundColor: 'var(--kk-red)' }}
+                  className="w-full h-12 rounded-xl font-bold text-sm hover:opacity-95 transition-opacity disabled:opacity-60 mt-2"
+                  style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                 >
                   {loading ? 'Memproses...' : 'Masuk sekarang'}
                 </button>
@@ -578,8 +589,8 @@ export const AuthPage: React.FC<Props> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-12 rounded-xl font-bold text-sm text-white hover:opacity-95 transition-opacity disabled:opacity-60 mt-2"
-                  style={{ backgroundColor: 'var(--kk-red)' }}
+                  className="w-full h-12 rounded-xl font-bold text-sm hover:opacity-95 transition-opacity disabled:opacity-60 mt-2"
+                  style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                 >
                   {loading ? 'Mendaftarkan akun...' : 'Daftar dan masuk'}
                 </button>
@@ -630,8 +641,8 @@ export const AuthPage: React.FC<Props> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-12 rounded-xl font-bold text-sm text-white hover:opacity-95 transition-opacity disabled:opacity-60"
-                  style={{ backgroundColor: 'var(--kk-red)' }}
+                  className="w-full h-12 rounded-xl font-bold text-sm hover:opacity-95 transition-opacity disabled:opacity-60"
+                  style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                 >
                   {loading ? 'Mencari akun...' : 'Cari akun saya'}
                 </button>
@@ -718,8 +729,8 @@ export const AuthPage: React.FC<Props> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-12 rounded-xl font-bold text-sm text-white hover:opacity-95 transition-opacity disabled:opacity-60"
-                  style={{ backgroundColor: 'var(--kk-red)' }}
+                  className="w-full h-12 rounded-xl font-bold text-sm hover:opacity-95 transition-opacity disabled:opacity-60"
+                  style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                 >
                   {loading ? 'Menyimpan password...' : 'Simpan password baru'}
                 </button>
@@ -729,18 +740,28 @@ export const AuthPage: React.FC<Props> = ({
             {/* ── SUCCESS ── */}
             {step === 'success' && (
               <div className="py-6 space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center">
-                  <CheckCircle2 className="w-6 h-6 text-[#059669]" />
+                <div
+                  className="w-12 h-12 rounded-2xl border flex items-center justify-center"
+                  style={{
+                    backgroundColor: 'var(--kk-mint-bg)',
+                    borderColor: 'var(--kk-mint-text)',
+                  }}
+                >
+                  <CheckCircle2 className="w-6 h-6" style={{ color: 'var(--kk-mint-text)' }} />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold text-[#1D1D1F]">Akun berhasil dipulihkan</h1>
-                  <p className="text-sm text-[#6E7179] mt-1">{successMsg}</p>
+                  <h1 className="text-2xl font-bold" style={{ color: 'var(--kk-text)' }}>
+                    Akun berhasil dipulihkan
+                  </h1>
+                  <p className="text-sm mt-1" style={{ color: 'var(--kk-muted)' }}>
+                    {successMsg}
+                  </p>
                 </div>
                 <button
                   type="button"
                   onClick={onBack}
-                  className="px-6 h-11 rounded-xl text-sm font-bold text-white"
-                  style={{ backgroundColor: 'var(--kk-red)' }}
+                  className="px-6 h-11 rounded-xl text-sm font-bold"
+                  style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                 >
                   Lanjutkan ke halaman Saya
                 </button>

@@ -36,29 +36,52 @@ export const MerchView: React.FC<Props> = ({ merchProducts, onSelectProduct }) =
             key={item.id}
             whileHover={{ y: -3 }}
             onClick={() => onSelectProduct(item)}
-            className="cursor-pointer rounded-2xl border border-[#EAECEF] bg-white p-5 hover:shadow-md transition-all flex flex-col"
+            className="cursor-pointer rounded-2xl border border-[var(--kk-border)] p-5 hover:shadow-md transition-all flex flex-col"
+            style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
           >
-            <div className="bg-[#FAFAFB] rounded-2xl py-6 flex items-center justify-center mb-4">
+            <div
+              className="rounded-2xl py-6 flex items-center justify-center mb-4"
+              style={{ backgroundColor: 'var(--kk-surface)' }}
+            >
               <ProductCupVisual visual={item.visual} name={item.name} image={item.image} className="w-32 h-32" />
             </div>
             {item.badge && (
-              <span className="self-start text-[11px] font-semibold px-2 py-0.5 rounded bg-[#FCEBEC] text-[#D42C36] mb-2">
+              <span
+                className="self-start text-[11px] font-semibold px-2 py-0.5 rounded border mb-2"
+                style={{
+                  backgroundColor: 'var(--kk-red-soft)',
+                  color: 'var(--kk-red)',
+                  borderColor: 'var(--kk-red)',
+                }}
+              >
                 {item.badge}
               </span>
             )}
-            <h3 className="font-bold text-base text-[#1D1D1F]">{item.name}</h3>
-            <p className="text-xs text-[#6E7179] mt-1 flex-1">{item.description}</p>
-            <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#EAECEF]">
+            <h3 className="font-bold text-base" style={{ color: 'var(--kk-text)' }}>
+              {item.name}
+            </h3>
+            <p className="text-xs mt-1 flex-1" style={{ color: 'var(--kk-muted)' }}>
+              {item.description}
+            </p>
+            <div
+              className="flex items-center justify-between mt-4 pt-3 border-t"
+              style={{ borderColor: 'var(--kk-border)' }}
+            >
               <div>
-                <span className="font-bold text-base text-[#1D1D1F]">{formatRupiah(item.price)}</span>
+                <span className="font-bold text-base" style={{ color: 'var(--kk-text)' }}>
+                  {formatRupiah(item.price)}
+                </span>
                 {item.price_discount && (
-                  <span className="text-xs text-[#6E7179] line-through ml-2">
+                  <span className="text-xs line-through ml-2" style={{ color: 'var(--kk-muted)' }}>
                     {formatRupiah(item.price_discount)}
                   </span>
                 )}
               </div>
-              <span className="w-8 h-8 rounded-full bg-[#D42C36] text-white flex items-center justify-center">
-                <Plus className="w-4 h-4" />
+              <span
+                className="w-8 h-8 rounded-full flex items-center justify-center"
+                style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
+              >
+                <Plus className="w-4 h-4" aria-hidden="true" />
               </span>
             </div>
           </motion.div>

@@ -164,55 +164,75 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
 
   if (!token) {
     return (
-      <div className="max-w-md mx-auto my-6 rounded-3xl bg-white border border-[var(--kk-border)] p-6 md:p-8 shadow-sm">
+      <div
+        className="max-w-md mx-auto my-6 rounded-3xl border border-[var(--kk-border)] p-6 md:p-8 shadow-sm"
+        style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
+      >
         <div className="flex items-center gap-3 mb-5">
           <div
-            className="w-11 h-11 rounded-2xl text-white flex items-center justify-center"
-            style={{ backgroundColor: 'var(--kk-red)' }}
+            className="w-11 h-11 rounded-2xl flex items-center justify-center"
+            style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
           >
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-[#1D1D1F]">Admin Encore Coffee</h1>
-            <p className="text-xs text-[#6E7179]">Kelola Menu, Pesanan QRIS, Voucher & Outlet Ruko Fünf</p>
+            <h1 className="text-lg font-bold" style={{ color: 'var(--kk-text)' }}>
+              Admin Encore Coffee
+            </h1>
+            <p className="text-xs" style={{ color: 'var(--kk-muted)' }}>
+              Kelola Menu, Pesanan QRIS, Voucher & Outlet Ruko Fünf
+            </p>
           </div>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#1D1D1F] mb-1">Email Admin</label>
+            <label className="block text-xs font-bold mb-1" style={{ color: 'var(--kk-text)' }}>
+              Email Admin
+            </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#EAECEF] text-sm focus:outline-none focus:border-[#A67C52]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--kk-border)] text-sm focus:outline-none focus:border-[var(--kk-red)]"
+              style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
               required
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-[#1D1D1F] mb-1">Password</label>
+            <label className="block text-xs font-bold mb-1" style={{ color: 'var(--kk-text)' }}>
+              Password
+            </label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#EAECEF] text-sm focus:outline-none focus:border-[#A67C52]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--kk-border)] text-sm focus:outline-none focus:border-[var(--kk-red)]"
+              style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
               required
             />
           </div>
           {authError && (
-            <div className="text-xs font-semibold text-red-700 bg-red-50 px-3 py-2 rounded-xl">
+            <div
+              className="text-xs font-semibold px-3 py-2 rounded-xl border"
+              style={{
+                backgroundColor: 'var(--kk-red-soft)',
+                color: 'var(--kk-red)',
+                borderColor: 'var(--kk-red)',
+              }}
+            >
               {authError}
             </div>
           )}
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl text-white font-bold text-sm transition-opacity disabled:opacity-60"
-            style={{ backgroundColor: 'var(--kk-red)' }}
+            className="w-full py-3 rounded-xl font-bold text-sm transition-opacity disabled:opacity-60"
+            style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
           >
             {loading ? 'Masuk...' : 'Masuk ke Panel Admin'}
           </button>
-          <p className="text-[11px] text-center text-[#6E7179]">
+          <p className="text-[11px] text-center" style={{ color: 'var(--kk-muted)' }}>
             Default akun: <code>admin@encorecoffee.id</code> / <code>admin123</code>
           </p>
         </form>
@@ -232,29 +252,38 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
   return (
     <div className="space-y-5">
       {/* Top Admin Bar */}
-      <div className="rounded-3xl bg-white border border-[var(--kk-border)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div
+        className="rounded-3xl border border-[var(--kk-border)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
+      >
         <div className="flex items-center gap-3">
           <div
-            className="w-11 h-11 rounded-2xl text-white flex items-center justify-center shrink-0"
-            style={{ backgroundColor: 'var(--kk-red)' }}
+            className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+            style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
           >
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-[#1D1D1F]">Panel Admin — Ruko Fünf</h1>
-            <p className="text-xs text-[#6E7179]">Terhubung ke Backend Golang & Database PostgreSQL</p>
+            <h1 className="text-lg font-bold" style={{ color: 'var(--kk-text)' }}>
+              Panel Admin — Ruko Fünf
+            </h1>
+            <p className="text-xs" style={{ color: 'var(--kk-muted)' }}>
+              Terhubung ke Backend Golang & Database PostgreSQL
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={loadDashboard}
-            className="px-3.5 py-2 rounded-xl border border-[#EAECEF] bg-[#F7F7F8] text-xs font-bold text-[#1D1D1F] inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl border border-[var(--kk-border)] text-xs font-bold inline-flex items-center gap-1.5"
+            style={{ backgroundColor: 'var(--kk-surface)', color: 'var(--kk-text)' }}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
           </button>
           <button
             onClick={handleLogout}
-            className="px-3.5 py-2 rounded-xl border border-[#EAECEF] text-xs font-bold text-[#6E7179] hover:text-[#1D1D1F] inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl border border-[var(--kk-border)] text-xs font-bold inline-flex items-center gap-1.5"
+            style={{ color: 'var(--kk-muted)' }}
           >
             <LogOut className="w-3.5 h-3.5" /> Keluar
           </button>
@@ -264,11 +293,20 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
       {/* Toast Feedback */}
       {toast && (
         <div
-          className={`px-4 py-3 rounded-2xl text-xs font-bold flex items-center gap-2 border ${
+          className="px-4 py-3 rounded-2xl text-xs font-bold flex items-center gap-2 border"
+          style={
             toast.type === 'ok'
-              ? 'bg-[#E6F4EA] text-[#2E7D32] border-[#2E7D32]/30'
-              : 'bg-red-50 text-red-700 border-red-200'
-          }`}
+              ? {
+                  backgroundColor: 'var(--kk-mint-bg)',
+                  color: 'var(--kk-mint-text)',
+                  borderColor: 'var(--kk-mint-text)',
+                }
+              : {
+                  backgroundColor: 'var(--kk-red-soft)',
+                  color: 'var(--kk-red)',
+                  borderColor: 'var(--kk-red)',
+                }
+          }
         >
           {toast.type === 'ok' ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
           {toast.text}
@@ -284,11 +322,13 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
               key={t.id}
               onClick={() => setSection(t.id)}
               className={`px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap inline-flex items-center gap-2 border transition-all ${
-                active
-                  ? 'text-white border-transparent shadow-xs'
-                  : 'bg-white text-[#6E7179] border-[var(--kk-border)] hover:text-[#1D1D1F]'
+                active ? 'border-transparent shadow-xs' : 'border-[var(--kk-border)]'
               }`}
-              style={active ? { backgroundColor: 'var(--kk-red)' } : undefined}
+              style={
+                active
+                  ? { backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }
+                  : { backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-muted)' }
+              }
             >
               {t.icon} {t.label}
             </button>
@@ -365,7 +405,9 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                     <span className="text-[#6E7179]">Total QRIS: </span>
                     <strong className="text-sm text-[#1D1D1F]">{formatRupiah(ord.grand_total)}</strong>
                     {ord.voucher_code && (
-                      <span className="ml-2 text-[#2E7D32] font-semibold">(Voucher: {ord.voucher_code})</span>
+                      <span className="ml-2 font-semibold" style={{ color: 'var(--kk-mint-text)' }}>
+                        (Voucher: {ord.voucher_code})
+                      </span>
                     )}
                   </div>
 
@@ -387,11 +429,20 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                             showToast('err', (err as Error).message);
                           }
                         }}
-                        className={`px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-colors disabled:opacity-40 ${
+                        className="px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-colors disabled:opacity-40"
+                        style={
                           btn.status === 'ORDER_CANCELLED'
-                            ? 'border-red-200 text-red-700 hover:bg-red-50'
-                            : 'border-[#EAECEF] bg-[#F7F7F8] hover:border-[#A67C52] text-[#1D1D1F]'
-                        }`}
+                            ? {
+                                borderColor: 'var(--kk-red)',
+                                color: 'var(--kk-red)',
+                                backgroundColor: 'var(--kk-red-soft)',
+                              }
+                            : {
+                                borderColor: 'var(--kk-border)',
+                                backgroundColor: 'var(--kk-surface)',
+                                color: 'var(--kk-text)',
+                              }
+                        }
                       >
                         {btn.label}
                       </button>
@@ -426,8 +477,8 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                   sort_order: data.products.length + 1,
                 })
               }
-              className="px-4 py-2 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5"
-              style={{ backgroundColor: 'var(--kk-red)' }}
+              className="px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5"
+              style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
             >
               <Plus className="w-4 h-4" /> Tambah Produk
             </button>
@@ -587,8 +638,8 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                       showToast('err', (err as Error).message);
                     }
                   }}
-                  className="px-5 py-2 rounded-xl text-white text-xs font-bold"
-                  style={{ backgroundColor: 'var(--kk-red)' }}
+                  className="px-5 py-2 rounded-xl text-xs font-bold"
+                  style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                 >
                   Simpan Produk
                 </button>
@@ -658,8 +709,8 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                   is_active: true,
                 })
               }
-              className="px-4 py-2 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5"
-              style={{ backgroundColor: 'var(--kk-red)' }}
+              className="px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5"
+              style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
             >
               <Plus className="w-4 h-4" /> Tambah Kategori
             </button>
@@ -1082,8 +1133,8 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                   showToast('err', (err as Error).message);
                 }
               }}
-              className="px-6 py-2.5 rounded-xl text-white text-xs font-bold"
-              style={{ backgroundColor: 'var(--kk-red)' }}
+              className="px-6 py-2.5 rounded-xl text-xs font-bold"
+              style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
             >
               Simpan Perubahan
             </button>

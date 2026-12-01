@@ -137,21 +137,30 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-            className="relative z-10 w-full max-w-md bg-[#F7F7F8] h-full shadow-2xl flex flex-col"
+            className="relative z-10 w-full max-w-md h-full shadow-2xl flex flex-col"
+            style={{ backgroundColor: 'var(--kk-surface)', color: 'var(--kk-text)' }}
           >
             {/* Header */}
-            <div className="bg-white px-5 py-4 border-b border-[#EAECEF] flex items-center justify-between">
+            <div
+              className="px-5 py-4 border-b border-[var(--kk-border)] flex items-center justify-between"
+              style={{ backgroundColor: 'var(--kk-card-bg)' }}
+            >
               <div className="flex items-center gap-2.5">
-                <img src="/assets/images/icon_bag.svg" alt="" className="w-5 h-5" />
+                <ShoppingBag className="w-5 h-5" style={{ color: 'var(--kk-red)' }} aria-hidden="true" />
                 <div>
-                  <h2 className="font-bold text-base text-[#1D1D1F]">Keranjang Pesanan</h2>
-                  <p className="text-xs text-[#6E7179]">Outlet: {selectedStore.name}</p>
+                  <h2 className="font-bold text-base" style={{ color: 'var(--kk-text)' }}>
+                    Keranjang Pesanan
+                  </h2>
+                  <p className="text-xs" style={{ color: 'var(--kk-muted)' }}>
+                    Outlet: {selectedStore.name}
+                  </p>
                 </div>
               </div>
               <button
                 onClick={onClose}
                 aria-label="Tutup keranjang"
-                className="p-2 rounded-full hover:bg-[#F7F7F8] text-[#6E7179]"
+                className="p-2 rounded-full transition-opacity hover:opacity-80"
+                style={{ backgroundColor: 'var(--kk-surface)', color: 'var(--kk-text)' }}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -165,14 +174,16 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                 >
                   <ShoppingBag className="w-9 h-9" style={{ color: 'var(--kk-red)' }} />
                 </div>
-                <h3 className="font-bold text-lg text-[#1D1D1F]">Keranjang Masih Kosong</h3>
-                <p className="text-sm text-[#6E7179] mt-1 max-w-xs">
+                <h3 className="font-bold text-lg" style={{ color: 'var(--kk-text)' }}>
+                  Keranjang Masih Kosong
+                </h3>
+                <p className="text-sm mt-1 max-w-xs" style={{ color: 'var(--kk-muted)' }}>
                   Pilih kopi favoritmu dari menu untuk mulai memesan di {selectedStore.name}.
                 </p>
                 <button
                   onClick={onClose}
-                  className="mt-5 px-6 py-2.5 rounded-xl text-white font-semibold text-sm transition-colors"
-                  style={{ backgroundColor: 'var(--kk-red)' }}
+                  className="mt-5 px-6 py-2.5 rounded-xl font-semibold text-sm transition-colors"
+                  style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                 >
                   Lihat Menu
                 </button>
@@ -181,21 +192,26 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
               <>
                 <div className="flex-1 overflow-y-auto p-4 space-y-4">
                   {/* Pickup / Dine In Switch */}
-                  <div className="bg-white p-1.5 rounded-2xl border border-[#EAECEF] grid grid-cols-2 gap-1.5">
+                  <div
+                    className="p-1.5 rounded-2xl border border-[var(--kk-border)] grid grid-cols-2 gap-1.5"
+                    style={{ backgroundColor: 'var(--kk-card-bg)' }}
+                  >
                     {(['pickup', 'dine_in'] as OrderMode[]).map((mode) => {
                       const active = orderMode === mode;
                       return (
                         <button
                           key={mode}
                           onClick={() => onChangeMode(mode)}
-                          className={`py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
-                            active ? 'text-white shadow-xs' : 'text-[#6E7179] hover:bg-[#F7F7F8]'
-                          }`}
-                          style={active ? { backgroundColor: 'var(--kk-red)' } : undefined}
+                          className="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all"
+                          style={
+                            active
+                              ? { backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }
+                              : { color: 'var(--kk-muted)' }
+                          }
                         >
                           <span
                             className="w-2 h-2 rounded-full"
-                            style={{ backgroundColor: active ? '#FFFFFF' : 'var(--kk-teal)' }}
+                            style={{ backgroundColor: active ? 'var(--kk-on-red)' : 'var(--kk-teal)' }}
                           />
                           {mode === 'pickup' ? 'Pickup (Ambil Sendiri)' : 'Dine In (Makan di Tempat)'}
                         </button>
@@ -204,10 +220,16 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                   </div>
 
                   {/* Items */}
-                  <div className="bg-white rounded-2xl border border-[#EAECEF] divide-y divide-[#EAECEF]">
+                  <div
+                    className="rounded-2xl border border-[var(--kk-border)] divide-y divide-[var(--kk-border)]"
+                    style={{ backgroundColor: 'var(--kk-card-bg)' }}
+                  >
                     {items.map((item) => (
                       <div key={item.cart_item_id} className="p-3.5 flex gap-3">
-                        <div className="w-14 h-16 rounded-xl bg-[#FAF7F4] border border-[#EAECEF] flex items-center justify-center shrink-0">
+                        <div
+                          className="w-14 h-16 rounded-xl border border-[var(--kk-border)] flex items-center justify-center shrink-0"
+                          style={{ backgroundColor: 'var(--kk-surface)' }}
+                        >
                           <ProductCupVisual
                             visual={item.product.visual}
                             name={item.product.name}
@@ -217,34 +239,47 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2">
-                            <h4 className="font-bold text-sm text-[#1D1D1F] truncate">{item.product.name}</h4>
+                            <h4 className="font-bold text-sm truncate" style={{ color: 'var(--kk-text)' }}>
+                              {item.product.name}
+                            </h4>
                             <button
                               onClick={() => onRemoveItem(item.cart_item_id)}
-                              className="text-[#6E7179] hover:text-[var(--kk-red)] p-1"
+                              className="p-1 transition-colors"
+                              style={{ color: 'var(--kk-muted)' }}
+                              aria-label={`Hapus ${item.product.name}`}
                               title="Hapus"
                             >
-                              <img src="/assets/images/icon_cart_trash.svg" alt="Hapus" className="w-4 h-4" />
+                              <img src="/assets/images/icon_cart_trash.svg" alt="" className="w-4 h-4" />
                             </button>
                           </div>
-                          <p className="text-xs text-[#6E7179] mt-0.5 line-clamp-2">{item.subtitle}</p>
+                          <p className="text-xs mt-0.5 line-clamp-2" style={{ color: 'var(--kk-muted)' }}>
+                            {item.subtitle}
+                          </p>
                           {item.note && (
                             <p className="text-[11px] text-[#A67C52] mt-0.5 italic">"{item.note}"</p>
                           )}
                           <div className="flex items-center justify-between mt-2.5">
-                            <span className="font-bold text-sm text-[#1D1D1F]">
+                            <span className="font-bold text-sm" style={{ color: 'var(--kk-text)' }}>
                               {formatRupiah(item.unitPrice * item.quantity)}
                             </span>
-                            <div className="flex items-center gap-2 bg-[#F7F7F8] rounded-lg px-1.5 py-1 border border-[#EAECEF]">
+                            <div
+                              className="flex items-center gap-2 rounded-lg px-1.5 py-1 border border-[var(--kk-border)]"
+                              style={{ backgroundColor: 'var(--kk-surface)' }}
+                            >
                               <button
                                 onClick={() => onUpdateQty(item.cart_item_id, -1)}
-                                className="w-6 h-6 rounded-md bg-white flex items-center justify-center text-[#1D1D1F]"
+                                aria-label="Kurangi item"
+                                className="w-6 h-6 rounded-md flex items-center justify-center"
+                                style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
                               >
                                 <Minus className="w-3 h-3" />
                               </button>
                               <span className="text-xs font-bold w-4 text-center">{item.quantity}</span>
                               <button
                                 onClick={() => onUpdateQty(item.cart_item_id, 1)}
-                                className="w-6 h-6 rounded-md bg-white flex items-center justify-center text-[#1D1D1F]"
+                                aria-label="Tambah item"
+                                className="w-6 h-6 rounded-md flex items-center justify-center"
+                                style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
                               >
                                 <Plus className="w-3 h-3" />
                               </button>
@@ -256,10 +291,15 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                   </div>
 
                   {/* Vouchers */}
-                  <div className="bg-white rounded-2xl border border-[#EAECEF] p-4 space-y-3">
+                  <div
+                    className="rounded-2xl border border-[var(--kk-border)] p-4 space-y-3"
+                    style={{ backgroundColor: 'var(--kk-card-bg)' }}
+                  >
                     <div className="flex items-center gap-2">
                       <Ticket className="w-4 h-4" style={{ color: 'var(--kk-red)' }} />
-                      <h3 className="font-bold text-sm text-[#1D1D1F]">Voucher & Promo</h3>
+                      <h3 className="font-bold text-sm" style={{ color: 'var(--kk-text)' }}>
+                        Voucher & Promo
+                      </h3>
                     </div>
 
                     <div className="flex gap-2">
@@ -268,12 +308,13 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                         value={voucherInput}
                         onChange={(e) => setVoucherInput(e.target.value.toUpperCase())}
                         placeholder="Masukkan kode (cth: NGOPIHEMAT)"
-                        className="flex-1 px-3 py-2 text-xs border border-[#EAECEF] rounded-xl focus:outline-none focus:border-[#A67C52] uppercase"
+                        className="flex-1 px-3 py-2 text-xs border border-[var(--kk-border)] rounded-xl focus:outline-none focus:border-[var(--kk-red)] uppercase"
+                        style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
                       />
                       <button
                         onClick={handleApplyVoucherCode}
-                        className="px-4 py-2 rounded-xl text-xs font-bold text-white shrink-0"
-                        style={{ backgroundColor: 'var(--kk-red)' }}
+                        className="px-4 py-2 rounded-xl text-xs font-bold shrink-0"
+                        style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                       >
                         Pakai
                       </button>
@@ -281,11 +322,20 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
 
                     {voucherFeedback && (
                       <div
-                        className={`text-[11px] font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 ${
+                        className="text-[11px] font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 border"
+                        style={
                           voucherFeedback.type === 'ok'
-                            ? 'bg-[#E6F4EA] text-[#2E7D32]'
-                            : 'bg-red-50 text-red-700'
-                        }`}
+                            ? {
+                                backgroundColor: 'var(--kk-mint-bg)',
+                                color: 'var(--kk-mint-text)',
+                                borderColor: 'var(--kk-mint-text)',
+                              }
+                            : {
+                                backgroundColor: 'var(--kk-red-soft)',
+                                color: 'var(--kk-red)',
+                                borderColor: 'var(--kk-red)',
+                              }
+                        }
                       >
                         {voucherFeedback.type === 'ok' ? (
                           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
@@ -305,16 +355,18 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                             key={v.id}
                             onClick={() => handleSelectVoucherCard(v)}
                             className={`w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-2 ${
-                              active
-                                ? 'border-[var(--kk-red)] bg-[var(--kk-red-soft)]/50'
-                                : eligible
-                                  ? 'border-[#EAECEF] hover:border-[#A67C52]'
-                                  : 'border-[#EAECEF] opacity-65'
+                              eligible ? '' : 'opacity-65'
                             }`}
+                            style={{
+                              borderColor: active ? 'var(--kk-red)' : 'var(--kk-border)',
+                              backgroundColor: active ? 'var(--kk-red-soft)' : 'var(--kk-card-bg)',
+                            }}
                           >
                             <div>
-                              <div className="text-xs font-bold text-[#1D1D1F]">{v.title}</div>
-                              <div className="text-[11px] text-[#6E7179]">
+                              <div className="text-xs font-bold" style={{ color: 'var(--kk-text)' }}>
+                                {v.title}
+                              </div>
+                              <div className="text-[11px]" style={{ color: 'var(--kk-muted)' }}>
                                 Min. belanja {formatRupiah(v.minSpend)} · Kode: {v.code}
                               </div>
                             </div>
@@ -322,7 +374,7 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                               <span className="text-xs font-bold block" style={{ color: 'var(--kk-red)' }}>
                                 -{formatRupiah(v.discountAmount)}
                               </span>
-                              <span className="text-[10px] font-semibold text-[#6E7179]">
+                              <span className="text-[10px] font-semibold" style={{ color: 'var(--kk-muted)' }}>
                                 {active ? 'Dipakai' : eligible ? 'Klik pakai' : 'Blm cukup'}
                               </span>
                             </div>
@@ -333,8 +385,13 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                   </div>
 
                   {/* Payment Method — QRIS Only */}
-                  <div className="bg-white rounded-2xl border border-[#EAECEF] p-4">
-                    <h3 className="font-bold text-sm text-[#1D1D1F] mb-3">Metode Pembayaran</h3>
+                  <div
+                    className="rounded-2xl border border-[var(--kk-border)] p-4"
+                    style={{ backgroundColor: 'var(--kk-card-bg)' }}
+                  >
+                    <h3 className="font-bold text-sm mb-3" style={{ color: 'var(--kk-text)' }}>
+                      Metode Pembayaran
+                    </h3>
                     <div
                       className="flex items-center justify-between p-3.5 rounded-xl border"
                       style={{
@@ -343,12 +400,19 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                       }}
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-white border border-[#EAECEF] flex items-center justify-center shrink-0">
-                          <QrCode className="w-6 h-6 text-[#1D1D1F]" />
+                        <div
+                          className="w-10 h-10 rounded-xl border border-[var(--kk-border)] flex items-center justify-center shrink-0"
+                          style={{ backgroundColor: 'var(--kk-card-bg)' }}
+                        >
+                          <QrCode className="w-6 h-6" style={{ color: 'var(--kk-text)' }} />
                         </div>
                         <div className="text-left">
-                          <div className="text-xs font-bold text-[#1D1D1F]">{qrisPayment.name}</div>
-                          <div className="text-[11px] text-[#6E7179]">{qrisPayment.subtitle}</div>
+                          <div className="text-xs font-bold" style={{ color: 'var(--kk-text)' }}>
+                            {qrisPayment.name}
+                          </div>
+                          <div className="text-[11px]" style={{ color: 'var(--kk-muted)' }}>
+                            {qrisPayment.subtitle}
+                          </div>
                         </div>
                       </div>
                       <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: 'var(--kk-red)' }} />
@@ -356,8 +420,11 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                   </div>
 
                   {/* Summary */}
-                  <div className="bg-white rounded-2xl border border-[#EAECEF] p-4 space-y-2 text-xs">
-                    <div className="flex justify-between text-[#6E7179]">
+                  <div
+                    className="rounded-2xl border border-[var(--kk-border)] p-4 space-y-2 text-xs"
+                    style={{ backgroundColor: 'var(--kk-card-bg)' }}
+                  >
+                    <div className="flex justify-between" style={{ color: 'var(--kk-muted)' }}>
                       <span>Subtotal</span>
                       <span>{formatRupiah(subtotal)}</span>
                     </div>
@@ -367,11 +434,14 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                         <span>-{formatRupiah(discount)}</span>
                       </div>
                     )}
-                    <div className="flex justify-between text-[#6E7179]">
+                    <div className="flex justify-between" style={{ color: 'var(--kk-muted)' }}>
                       <span>Termasuk Pajak (10%)</span>
                       <span>{formatRupiah(taxIncluded)}</span>
                     </div>
-                    <div className="pt-2 border-t border-[#EAECEF] flex justify-between text-sm font-bold text-[#1D1D1F]">
+                    <div
+                      className="pt-2 border-t border-[var(--kk-border)] flex justify-between text-sm font-bold"
+                      style={{ color: 'var(--kk-text)' }}
+                    >
                       <span>Total Pembayaran</span>
                       <span style={{ color: 'var(--kk-red)' }}>{formatRupiah(grandTotal)}</span>
                     </div>
@@ -379,12 +449,15 @@ export const CartCheckoutDrawer: React.FC<Props> = ({
                 </div>
 
                 {/* Checkout Button */}
-                <div className="bg-white p-4 border-t border-[#EAECEF]">
+                <div
+                  className="p-4 border-t border-[var(--kk-border)]"
+                  style={{ backgroundColor: 'var(--kk-card-bg)' }}
+                >
                   <button
                     disabled={submitting}
                     onClick={handleCheckoutClick}
-                    className="w-full py-3.5 px-5 rounded-xl text-white font-bold text-sm shadow-lg transition-all flex items-center justify-between disabled:opacity-60"
-                    style={{ backgroundColor: 'var(--kk-red)' }}
+                    className="w-full py-3.5 px-5 rounded-xl font-bold text-sm shadow-lg transition-all flex items-center justify-between disabled:opacity-60"
+                    style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                   >
                     <span>{submitting ? 'Memproses Pesanan...' : 'Bayar dengan QRIS'}</span>
                     <span>{formatRupiah(grandTotal)}</span>

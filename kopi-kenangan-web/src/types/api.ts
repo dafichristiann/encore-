@@ -4,16 +4,31 @@ export type OrderMode = 'pickup' | 'dine_in';
 
 export type NavTab = 'beranda' | 'menu' | 'merch' | 'saya' | 'admin' | 'auth';
 
-export type ColorBlindMode = 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia' | 'custom';
+export type ColorBlindMode =
+  | 'normal'
+  | 'protanopia'
+  | 'deuteranopia'
+  | 'tritanopia'
+  | 'achromatopsia'
+  | 'eye_comfort'
+  | 'custom';
+
+export type SurfaceTone = 'white' | 'warm_cream' | 'soft_gray';
+export type FontScale = 'normal' | 'large' | 'xlarge';
 
 export interface ColorVisionSettings {
   mode: ColorBlindMode;
   redChannel: number;
   greenChannel: number;
   blueChannel: number;
+  warmth: number;
   primaryAccent: string;
   successColor: string;
   infoColor: string;
+  textColor: string;
+  mutedTextColor: string;
+  surfaceTone: SurfaceTone;
+  fontScale: FontScale;
   highContrast: boolean;
 }
 

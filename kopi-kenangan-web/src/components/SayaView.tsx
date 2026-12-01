@@ -115,52 +115,65 @@ export const SayaView: React.FC<Props> = ({
   return (
     <div className="space-y-6">
       {/* Profile Card */}
-      <div className="rounded-3xl bg-white border border-[var(--kk-border)] overflow-hidden">
+      <div
+        className="rounded-3xl border border-[var(--kk-border)] overflow-hidden"
+        style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
+      >
         {/* Top gradient bar */}
-        <div className="h-2" style={{ background: 'linear-gradient(90deg, #3B2314, #D42C36)' }} />
+        <div
+          className="h-2"
+          style={{ background: 'linear-gradient(90deg, var(--kk-espresso), var(--kk-red))' }}
+        />
 
         <div className="p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           {currentUser ? (
             /* ── Logged In ── */
             <div className="flex items-start gap-4 min-w-0 flex-1">
               <div
-                className="w-14 h-14 rounded-full flex items-center justify-center shrink-0 text-xl font-bold text-white"
-                style={{ backgroundColor: 'var(--kk-red)' }}
+                className="w-14 h-14 rounded-full flex items-center justify-center shrink-0 text-xl font-bold"
+                style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
               >
                 {currentUser.name.charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
                 {isEditing ? (
                   <form onSubmit={saveEdit} className="space-y-2 max-w-xs">
-                    {profileErr && <p className="text-xs text-red-600">{profileErr}</p>}
+                    {profileErr && (
+                      <p className="text-xs font-semibold" style={{ color: 'var(--kk-red)' }}>
+                        {profileErr}
+                      </p>
+                    )}
                     <input
                       type="text"
                       value={editName}
                       onChange={(e) => setEditName(e.target.value)}
                       required
                       placeholder="Nama lengkap"
-                      className="w-full px-3 py-1.5 rounded-xl border border-[#EAECEF] text-sm font-semibold"
+                      className="w-full px-3 py-1.5 rounded-xl border border-[var(--kk-border)] text-sm font-semibold"
+                      style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
                     />
                     <input
                       type="tel"
                       value={editPhone}
                       onChange={(e) => setEditPhone(e.target.value)}
                       placeholder="Nomor HP"
-                      className="w-full px-3 py-1.5 rounded-xl border border-[#EAECEF] text-xs"
+                      className="w-full px-3 py-1.5 rounded-xl border border-[var(--kk-border)] text-xs"
+                      style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
                     />
                     <div className="flex gap-2">
                       <button
                         type="submit"
                         disabled={savingProfile}
-                        className="px-3 py-1 rounded-lg text-xs font-bold text-white inline-flex items-center gap-1"
-                        style={{ backgroundColor: 'var(--kk-red)' }}
+                        className="px-3 py-1 rounded-lg text-xs font-bold inline-flex items-center gap-1"
+                        style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                       >
                         <Check className="w-3.5 h-3.5" /> {savingProfile ? 'Menyimpan...' : 'Simpan'}
                       </button>
                       <button
                         type="button"
                         onClick={() => setIsEditing(false)}
-                        className="px-3 py-1 rounded-lg text-xs font-bold bg-[#F7F7F8] text-[#6E7179] inline-flex items-center gap-1"
+                        className="px-3 py-1 rounded-lg text-xs font-bold inline-flex items-center gap-1 border border-[var(--kk-border)]"
+                        style={{ backgroundColor: 'var(--kk-surface)', color: 'var(--kk-text)' }}
                       >
                         <X className="w-3.5 h-3.5" /> Batal
                       </button>
@@ -169,31 +182,37 @@ export const SayaView: React.FC<Props> = ({
                 ) : (
                   <>
                     <div className="flex items-center gap-2">
-                      <h1 className="text-xl font-bold text-[#1D1D1F] truncate">{currentUser.name}</h1>
+                      <h1 className="text-xl font-bold truncate" style={{ color: 'var(--kk-text)' }}>
+                        {currentUser.name}
+                      </h1>
                       <button
                         onClick={startEdit}
                         aria-label="Edit profil"
                         title="Edit profil"
-                        className="p-1 rounded-lg text-[#6E7179] hover:text-[#1D1D1F] hover:bg-[#F7F7F8]"
+                        className="p-1 rounded-lg transition-colors"
+                        style={{ color: 'var(--kk-muted)' }}
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1">
-                      <span className="flex items-center gap-1 text-xs text-[#6E7179]">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1" style={{ color: 'var(--kk-muted)' }}>
+                      <span className="flex items-center gap-1 text-xs">
                         <Mail className="w-3 h-3" /> {currentUser.email}
                       </span>
                       {currentUser.phone && (
-                        <span className="flex items-center gap-1 text-xs text-[#6E7179]">
+                        <span className="flex items-center gap-1 text-xs">
                           <Phone className="w-3 h-3" /> {currentUser.phone}
                         </span>
                       )}
-                      <span className="flex items-center gap-1 text-xs text-[#6E7179]">
+                      <span className="flex items-center gap-1 text-xs">
                         <Calendar className="w-3 h-3" /> Sejak {currentUser.created_at}
                       </span>
                     </div>
                     <p className="text-xs mt-1">
-                      <span className={isBackendOnline ? 'text-[#2E7D32] font-semibold' : 'text-amber-600 font-semibold'}>
+                      <span
+                        className="font-semibold"
+                        style={{ color: isBackendOnline ? 'var(--kk-mint-text)' : '#B45309' }}
+                      >
                         {isBackendOnline ? '● PostgreSQL Live' : '● Mode Offline'}
                       </span>
                     </p>
@@ -211,12 +230,17 @@ export const SayaView: React.FC<Props> = ({
                 <User className="w-7 h-7" style={{ color: 'var(--kk-red)' }} />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-[#1D1D1F]">Tamu</h1>
-                <p className="text-xs text-[#6E7179]">
+                <h1 className="text-xl font-bold" style={{ color: 'var(--kk-text)' }}>
+                  Tamu
+                </h1>
+                <p className="text-xs" style={{ color: 'var(--kk-muted)' }}>
                   Masuk atau daftar untuk menyimpan riwayat pesananmu
                 </p>
                 <p className="text-xs mt-1">
-                  <span className={isBackendOnline ? 'text-[#2E7D32] font-semibold' : 'text-amber-600 font-semibold'}>
+                  <span
+                    className="font-semibold"
+                    style={{ color: isBackendOnline ? 'var(--kk-mint-text)' : '#B45309' }}
+                  >
                     {isBackendOnline ? '● PostgreSQL Live' : '● Mode Offline'}
                   </span>
                 </p>
@@ -228,22 +252,28 @@ export const SayaView: React.FC<Props> = ({
           <div className="flex flex-wrap gap-2 shrink-0">
             <button
               onClick={onOpenColorVision}
-              className="px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 bg-[#F7F7F8] border border-[#EAECEF] text-[#1D1D1F] hover:border-[#A67C52]"
+              className="px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border border-[var(--kk-border)]"
+              style={{ backgroundColor: 'var(--kk-surface)', color: 'var(--kk-text)' }}
             >
-              <Eye className="w-3.5 h-3.5" /> Buta Warna
+              <Eye className="w-3.5 h-3.5" style={{ color: 'var(--kk-red)' }} /> Buta Warna
             </button>
             {currentUser ? (
               <button
                 onClick={onLogout}
-                className="px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border text-red-600 border-red-200 hover:bg-red-50"
+                className="px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border"
+                style={{
+                  color: 'var(--kk-red)',
+                  borderColor: 'var(--kk-red)',
+                  backgroundColor: 'var(--kk-red-soft)',
+                }}
               >
                 <LogOut className="w-3.5 h-3.5" /> Keluar
               </button>
             ) : (
               <button
                 onClick={() => onOpenAuth('login')}
-                className="px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 text-white"
-                style={{ backgroundColor: 'var(--kk-red)' }}
+                className="px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5"
+                style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
               >
                 <LogIn className="w-3.5 h-3.5" /> Masuk / Daftar
               </button>
@@ -252,16 +282,16 @@ export const SayaView: React.FC<Props> = ({
         </div>
 
         {/* Sub-tab switcher */}
-        <div className="border-t border-[#EAECEF] px-6 pb-0 flex gap-1">
+        <div className="border-t border-[var(--kk-border)] px-6 pb-0 flex gap-1">
           {(['orders', 'rea'] as const).map((t) => (
             <button
               key={t}
               onClick={() => setSubTab(t)}
-              className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${
-                subTab === t
-                  ? 'border-[var(--kk-red)] text-[var(--kk-red)]'
-                  : 'border-transparent text-[#6E7179] hover:text-[#1D1D1F]'
-              }`}
+              className="px-4 py-2.5 text-xs font-bold border-b-2 transition-colors"
+              style={{
+                borderColor: subTab === t ? 'var(--kk-red)' : 'transparent',
+                color: subTab === t ? 'var(--kk-red)' : 'var(--kk-muted)',
+              }}
             >
               {t === 'orders' ? (
                 <span className="inline-flex items-center gap-1.5">
@@ -284,27 +314,31 @@ export const SayaView: React.FC<Props> = ({
           {!currentUser && (
             <div className="rounded-2xl border border-dashed border-[var(--kk-red)] bg-[var(--kk-red-soft)] p-6 text-center">
               <User className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--kk-red)' }} />
-              <p className="font-bold text-[#1D1D1F] mb-1">Masuk ke Akun Encore Coffee</p>
-              <p className="text-xs text-[#6E7179] mb-4">
+              <p className="font-bold mb-1" style={{ color: 'var(--kk-text)' }}>
+                Masuk ke Akun Encore Coffee
+              </p>
+              <p className="text-xs mb-4" style={{ color: 'var(--kk-muted)' }}>
                 Simpan riwayat pesanan, checkout lebih cepat, dan kelola profilmu di Ruko Fünf.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <button
                   onClick={() => onOpenAuth('login')}
-                  className="px-5 py-2 rounded-xl text-xs font-bold text-white"
-                  style={{ backgroundColor: 'var(--kk-red)' }}
+                  className="px-5 py-2 rounded-xl text-xs font-bold"
+                  style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                 >
                   Masuk
                 </button>
                 <button
                   onClick={() => onOpenAuth('register')}
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-white border border-[#EAECEF] text-[#1D1D1F]"
+                  className="px-5 py-2 rounded-xl text-xs font-bold border border-[var(--kk-border)]"
+                  style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
                 >
                   Daftar Baru
                 </button>
                 <button
                   onClick={() => onOpenAuth('forgot')}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-[#6E7179] hover:text-[#1D1D1F] underline"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold underline"
+                  style={{ color: 'var(--kk-muted)' }}
                 >
                   Lupa Akun / Password?
                 </button>
@@ -315,8 +349,8 @@ export const SayaView: React.FC<Props> = ({
           {/* Active Order */}
           {activeOrder && (
             <div
-              className="rounded-2xl border-2 bg-white p-5 space-y-4"
-              style={{ borderColor: 'var(--kk-red)' }}
+              className="rounded-2xl border-2 p-5 space-y-4"
+              style={{ borderColor: 'var(--kk-red)', backgroundColor: 'var(--kk-card-bg)' }}
             >
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold" style={{ color: 'var(--kk-red)' }}>
@@ -331,47 +365,66 @@ export const SayaView: React.FC<Props> = ({
               </div>
 
               <div>
-                <div className="font-bold text-base text-[#1D1D1F]">{activeOrder.status_title}</div>
-                <p className="text-xs text-[#6E7179] mt-0.5">{activeOrder.status_desc}</p>
+                <div className="font-bold text-base" style={{ color: 'var(--kk-text)' }}>
+                  {activeOrder.status_title}
+                </div>
+                <p className="text-xs mt-0.5" style={{ color: 'var(--kk-muted)' }}>
+                  {activeOrder.status_desc}
+                </p>
               </div>
 
               {activeOrder.status === 'ORDER_WAITING_PAYMENT' && (
-                <div className="p-4 rounded-2xl bg-[#F7F7F8] border border-[#EAECEF] flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div
+                  className="p-4 rounded-2xl border border-[var(--kk-border)] flex flex-col sm:flex-row items-center justify-between gap-4"
+                  style={{ backgroundColor: 'var(--kk-surface)' }}
+                >
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-white border border-[#EAECEF] flex items-center justify-center shrink-0">
-                      <QrCode className="w-8 h-8 text-[#1D1D1F]" />
+                    <div
+                      className="w-12 h-12 rounded-xl border border-[var(--kk-border)] flex items-center justify-center shrink-0"
+                      style={{ backgroundColor: 'var(--kk-card-bg)' }}
+                    >
+                      <QrCode className="w-8 h-8" style={{ color: 'var(--kk-text)' }} />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-[#1D1D1F]">Scan QRIS untuk Membayar</div>
-                      <div className="text-[11px] text-[#6E7179]">
+                      <div className="text-xs font-bold" style={{ color: 'var(--kk-text)' }}>
+                        Scan QRIS untuk Membayar
+                      </div>
+                      <div className="text-[11px]" style={{ color: 'var(--kk-muted)' }}>
                         Total: {formatRupiah(activeOrder.grand_total)} · {activeOrder.outlet_name}
                       </div>
                     </div>
                   </div>
                   <button
                     onClick={onConfirmQrisPayment}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-white shrink-0"
-                    style={{ backgroundColor: 'var(--kk-red)' }}
+                    className="px-4 py-2 rounded-xl text-xs font-bold shrink-0"
+                    style={{ backgroundColor: 'var(--kk-red)', color: 'var(--kk-on-red)' }}
                   >
                     Simulasi Bayar QRIS
                   </button>
                 </div>
               )}
 
-              <div className="pt-2 border-t border-[#EAECEF] flex items-center justify-between text-xs flex-wrap gap-2">
-                <span className="text-[#6E7179]">
+              <div className="pt-2 border-t border-[var(--kk-border)] flex items-center justify-between text-xs flex-wrap gap-2">
+                <span style={{ color: 'var(--kk-muted)' }}>
                   {activeOrder.outlet_name} · {activeOrder.payment_name}
                   {activeOrder.voucher_code ? ` · Voucher ${activeOrder.voucher_code}` : ''}
                 </span>
-                <span className="font-bold text-sm text-[#1D1D1F]">{formatRupiah(activeOrder.grand_total)}</span>
+                <span className="font-bold text-sm" style={{ color: 'var(--kk-text)' }}>
+                  {formatRupiah(activeOrder.grand_total)}
+                </span>
               </div>
             </div>
           )}
 
           {/* Order History */}
-          <h2 className="text-base font-bold text-[#1D1D1F]">Riwayat Pesanan</h2>
+          <h2 className="text-base font-bold" style={{ color: 'var(--kk-text)' }}>
+            Riwayat Pesanan
+          </h2>
           {orderHistory.length === 0 ? (
-            <div className="rounded-2xl border border-[#EAECEF] bg-white p-8 text-center text-sm text-[#6E7179]">
+            <div
+              className="rounded-2xl border border-[var(--kk-border)] p-8 text-center text-sm"
+              style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-muted)' }}
+            >
               {currentUser ? 'Belum ada riwayat pesanan selesai.' : 'Belum ada riwayat pesanan.'}
             </div>
           ) : (
@@ -381,20 +434,23 @@ export const SayaView: React.FC<Props> = ({
                 return (
                   <div
                     key={ord.id}
-                    className="rounded-2xl border border-[#EAECEF] bg-white p-4 flex items-center justify-between"
+                    className="rounded-2xl border border-[var(--kk-border)] p-4 flex items-center justify-between"
+                    style={{ backgroundColor: 'var(--kk-card-bg)' }}
                   >
                     <div className="flex items-center gap-3">
                       <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: 'var(--kk-mint-text)' }} />
                       <div>
-                        <div className="font-bold text-sm text-[#1D1D1F]">
+                        <div className="font-bold text-sm" style={{ color: 'var(--kk-text)' }}>
                           {ord.outlet_name} · {ord.mode === 'dine_in' ? 'Dine In' : 'Pickup'}
                         </div>
-                        <div className="text-xs text-[#6E7179]">
+                        <div className="text-xs" style={{ color: 'var(--kk-muted)' }}>
                           {ord.created_at} · {count} item · {ord.payment_name}
                         </div>
                       </div>
                     </div>
-                    <span className="font-bold text-sm text-[#1D1D1F]">{formatRupiah(ord.grand_total)}</span>
+                    <span className="font-bold text-sm" style={{ color: 'var(--kk-text)' }}>
+                      {formatRupiah(ord.grand_total)}
+                    </span>
                   </div>
                 );
               })}
@@ -405,17 +461,34 @@ export const SayaView: React.FC<Props> = ({
 
       {/* ── ARCHITECTURE TAB ── */}
       {subTab === 'rea' && (
-        <div className="rounded-2xl border border-[#EAECEF] bg-white p-5 space-y-4">
+        <div
+          className="rounded-2xl border border-[var(--kk-border)] p-5 space-y-4"
+          style={{ backgroundColor: 'var(--kk-card-bg)' }}
+        >
           <div>
-            <h2 className="font-bold text-base text-[#1D1D1F]">Arsitektur React + Golang + PostgreSQL</h2>
-            <p className="text-xs text-[#6E7179] mt-1">
-              API Server: <code className="bg-[#F7F7F8] px-1.5 py-0.5 rounded">http://localhost:8080/api/v1</code>
+            <h2 className="font-bold text-base" style={{ color: 'var(--kk-text)' }}>
+              Arsitektur React + Golang + PostgreSQL
+            </h2>
+            <p className="text-xs mt-1" style={{ color: 'var(--kk-muted)' }}>
+              API Server:{' '}
+              <code
+                className="px-1.5 py-0.5 rounded"
+                style={{ backgroundColor: 'var(--kk-surface)' }}
+              >
+                http://localhost:8080/api/v1
+              </code>
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {REA_ENDPOINTS.map((grp) => (
-              <div key={grp.group} className="p-3.5 rounded-xl bg-[#F7F7F8] border border-[#EAECEF]">
-                <div className="text-xs font-bold text-[#1D1D1F] mb-2">{grp.group}</div>
+              <div
+                key={grp.group}
+                className="p-3.5 rounded-xl border border-[var(--kk-border)]"
+                style={{ backgroundColor: 'var(--kk-surface)' }}
+              >
+                <div className="text-xs font-bold mb-2" style={{ color: 'var(--kk-text)' }}>
+                  {grp.group}
+                </div>
                 <ul className="space-y-1">
                   {grp.endpoints.map((ep) => (
                     <li key={ep} className="text-[11px] font-mono text-[#A67C52]">{ep}</li>

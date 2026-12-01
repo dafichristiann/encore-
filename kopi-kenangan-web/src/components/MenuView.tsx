@@ -49,7 +49,10 @@ export const MenuView: React.FC<Props> = ({
   return (
     <div className="space-y-4">
       {/* Category Tabs */}
-      <div className="sticky top-[68px] md:top-[72px] z-20 bg-white/95 backdrop-blur-md border-b border-[#EAECEF] -mx-4 px-4 md:mx-0 md:px-0">
+      <div
+        className="sticky top-[68px] md:top-[72px] z-20 backdrop-blur-md border-b border-[var(--kk-border)] -mx-4 px-4 md:mx-0 md:px-0"
+        style={{ backgroundColor: 'var(--kk-card-bg)' }}
+      >
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div className="flex items-center gap-6 overflow-x-auto no-scrollbar pt-2">
             {menuCats.map((cat) => {
@@ -61,17 +64,18 @@ export const MenuView: React.FC<Props> = ({
                     setSearchQuery('');
                     setActiveGroupId(cat.group_id);
                   }}
-                  className={`relative pb-3 text-sm whitespace-nowrap transition-colors ${
-                    isActive
-                      ? 'font-bold text-[#A67C52]'
-                      : 'font-semibold text-[#1D1D1F] hover:text-[#A67C52]'
-                  }`}
+                  className="relative pb-3 text-sm whitespace-nowrap transition-colors"
+                  style={{
+                    fontWeight: isActive ? 700 : 600,
+                    color: isActive ? 'var(--kk-red)' : 'var(--kk-text)',
+                  }}
                 >
                   {cat.group_name}
                   {isActive && (
                     <motion.div
                       layoutId="menu-category-underline"
-                      className="absolute bottom-0 left-0 right-0 h-[3px] rounded-full bg-[#A67C52]"
+                      className="absolute bottom-0 left-0 right-0 h-[3px] rounded-full"
+                      style={{ backgroundColor: 'var(--kk-red)' }}
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   )}
@@ -81,13 +85,18 @@ export const MenuView: React.FC<Props> = ({
           </div>
 
           <div className="relative pb-2 md:pb-2 md:w-64">
-            <Search className="w-4 h-4 text-[#6E7179] absolute left-3 top-1/2 -translate-y-1/2 -mt-1" />
+            <Search
+              className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 -mt-1"
+              style={{ color: 'var(--kk-muted)' }}
+              aria-hidden="true"
+            />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari kopi atau makanan..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#F7F7F8] border border-[#EAECEF] rounded-full focus:outline-none focus:border-[#A67C52]"
+              className="w-full pl-9 pr-3 py-1.5 text-xs border border-[var(--kk-border)] rounded-full focus:outline-none focus:border-[var(--kk-red)]"
+              style={{ backgroundColor: 'var(--kk-surface)', color: 'var(--kk-text)' }}
             />
           </div>
         </div>
@@ -95,8 +104,12 @@ export const MenuView: React.FC<Props> = ({
 
       {/* Section Title */}
       <div className="flex items-center justify-between pt-1">
-        <h2 className="text-lg md:text-xl font-bold text-[#1D1D1F]">{activeCategoryName}</h2>
-        <span className="text-xs text-[#6E7179]">{filteredProducts.length} menu tersedia</span>
+        <h2 className="text-lg md:text-xl font-bold" style={{ color: 'var(--kk-text)' }}>
+          {activeCategoryName}
+        </h2>
+        <span className="text-xs" style={{ color: 'var(--kk-muted)' }}>
+          {filteredProducts.length} menu tersedia
+        </span>
       </div>
 
       {/* Responsive Product Grid */}
@@ -113,12 +126,16 @@ export const MenuView: React.FC<Props> = ({
               transition={{ duration: 0.2 }}
               onClick={() => !product.is_sold_out && onSelectProduct(product)}
               className={`group rounded-2xl p-3 border border-[var(--kk-border)] transition-all flex flex-col ${
-                product.is_sold_out
-                  ? 'bg-[#F7F7F8] opacity-65 cursor-not-allowed'
-                  : 'bg-white cursor-pointer hover:shadow-md'
+                product.is_sold_out ? 'opacity-65 cursor-not-allowed' : 'cursor-pointer hover:shadow-md'
               }`}
+              style={{
+                backgroundColor: product.is_sold_out ? 'var(--kk-surface)' : 'var(--kk-card-bg)',
+              }}
             >
-              <div className="relative flex items-center justify-center py-3 bg-[#FAFAFB] rounded-2xl mb-2.5 overflow-hidden">
+              <div
+                className="relative flex items-center justify-center py-3 rounded-2xl mb-2.5 overflow-hidden"
+                style={{ backgroundColor: 'var(--kk-surface)' }}
+              >
                 <ProductCupVisual
                   visual={product.visual}
                   name={product.name}
@@ -136,14 +153,15 @@ export const MenuView: React.FC<Props> = ({
                     onToggleFavorite(product.id);
                   }}
                   aria-label="Favorit"
-                  className="absolute top-2 right-2 p-1.5 rounded-full bg-white/90 backdrop-blur-xs shadow-xs"
+                  className="absolute top-2 right-2 p-1.5 rounded-full backdrop-blur-xs shadow-xs border border-[var(--kk-border)]"
+                  style={{ backgroundColor: 'var(--kk-card-bg)' }}
                 >
                   <Heart
                     className="w-3.5 h-3.5"
                     style={
                       isFav
                         ? { fill: 'var(--kk-red)', color: 'var(--kk-red)' }
-                        : { color: '#6E7179' }
+                        : { color: 'var(--kk-muted)' }
                     }
                   />
                 </button>
@@ -160,7 +178,7 @@ export const MenuView: React.FC<Props> = ({
                       borderColor: 'var(--kk-mint-text)',
                     }}
                   >
-                    <Sparkles className="w-3 h-3" /> New
+                    <Sparkles className="w-3 h-3" aria-hidden="true" /> New
                   </span>
                 )}
                 {product.badge === 'Promo' && (
@@ -172,25 +190,34 @@ export const MenuView: React.FC<Props> = ({
                       borderColor: 'var(--kk-red)',
                     }}
                   >
-                    <Tag className="w-3 h-3" /> Promo
+                    <Tag className="w-3 h-3" aria-hidden="true" /> Promo
                   </span>
                 )}
                 {product.badge === 'Best Seller' && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md border border-[#B45309] bg-[#FFF3E0] text-[#B45309]">
-                    <Award className="w-3 h-3" /> Best Seller
+                  <span
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md border"
+                    style={{
+                      backgroundColor: 'var(--kk-teal-soft)',
+                      color: 'var(--kk-teal)',
+                      borderColor: 'var(--kk-teal)',
+                    }}
+                  >
+                    <Award className="w-3 h-3" aria-hidden="true" /> Best Seller
                   </span>
                 )}
               </div>
 
-              <h3 className="font-bold text-sm md:text-[15px] text-[#1D1D1F] line-clamp-1">
+              <h3 className="font-bold text-sm md:text-[15px] line-clamp-1" style={{ color: 'var(--kk-text)' }}>
                 {product.name}
               </h3>
 
               <div className="flex items-center justify-between mt-1.5 pt-1">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-bold text-sm text-[#1D1D1F]">{formatRupiah(product.price)}</span>
+                  <span className="font-bold text-sm" style={{ color: 'var(--kk-text)' }}>
+                    {formatRupiah(product.price)}
+                  </span>
                   {product.price_discount && (
-                    <span className="text-[11px] text-[#6E7179] line-through">
+                    <span className="text-[11px] line-through" style={{ color: 'var(--kk-muted)' }}>
                       {formatRupiah(product.price_discount)}
                     </span>
                   )}
@@ -203,7 +230,7 @@ export const MenuView: React.FC<Props> = ({
                       color: 'var(--kk-red)',
                     }}
                   >
-                    <Plus className="w-4 h-4" />
+                    <Plus className="w-4 h-4" aria-hidden="true" />
                   </span>
                 )}
               </div>
