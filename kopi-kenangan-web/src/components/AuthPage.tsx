@@ -10,11 +10,13 @@ import {
   KeyRound,
   Mail,
   Lock,
+  Moon,
+  Sun,
   User,
   Phone,
 } from 'lucide-react';
 import { apiClient } from '../services/apiClient';
-import type { Store, UserProfile, Voucher } from '../types/api';
+import type { Store, ThemeMode, UserProfile, Voucher } from '../types/api';
 import { EncoreBadgeLogo, EncoreHorizontalLogo } from './EncoreLogo';
 
 export type AuthMode = 'login' | 'register' | 'forgot';
@@ -27,6 +29,8 @@ interface Props {
   backLabel?: string;
   onAuthSuccess: (token: string, user: UserProfile) => void;
   onOpenColorVision: () => void;
+  themeMode?: ThemeMode;
+  onToggleTheme?: () => void;
   selectedStore: Store;
   vouchers: Voucher[];
   isBackendOnline: boolean;
@@ -39,6 +43,8 @@ export const AuthPage: React.FC<Props> = ({
   backLabel = 'Kembali ke Menu',
   onAuthSuccess,
   onOpenColorVision,
+  themeMode = 'light',
+  onToggleTheme,
   selectedStore,
   vouchers,
   isBackendOnline,
@@ -234,6 +240,23 @@ export const AuthPage: React.FC<Props> = ({
               />
             </div>
 
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={themeMode === 'dark' ? 'Aktifkan Mode Terang' : 'Aktifkan Mode Malam'}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--kk-border)] text-xs font-semibold transition-colors"
+                style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
+              >
+                {themeMode === 'dark' ? (
+                  <Sun className="w-4 h-4" style={{ color: 'var(--kk-red)' }} />
+                ) : (
+                  <Moon className="w-4 h-4" style={{ color: 'var(--kk-red)' }} />
+                )}
+                <span className="hidden sm:inline">{themeMode === 'dark' ? 'Terang' : 'Malam'}</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={onOpenColorVision}
@@ -307,7 +330,10 @@ export const AuthPage: React.FC<Props> = ({
         </section>
 
         {/* Right Form Panel */}
-        <section className="lg:col-span-7 bg-white flex flex-col justify-center px-5 py-8 sm:px-10 md:px-14 lg:px-16 xl:px-20">
+        <section
+          className="lg:col-span-7 flex flex-col justify-center px-5 py-8 sm:px-10 md:px-14 lg:px-16 xl:px-20"
+          style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
+        >
           <div className="w-full max-w-[440px] mx-auto">
             {/* Mode Switcher Tabs for Login & Register */}
             {(step === 'login' || step === 'register') && (
@@ -321,11 +347,11 @@ export const AuthPage: React.FC<Props> = ({
                   role="tab"
                   aria-selected={step === 'login'}
                   onClick={() => switchMode('login')}
-                  className={`flex-1 pb-3.5 text-sm font-bold border-b-2 transition-colors ${
-                    step === 'login'
-                      ? 'border-[var(--kk-red)] text-[#1D1D1F]'
-                      : 'border-transparent text-[#6E7179] hover:text-[#1D1D1F]'
-                  }`}
+                  className="flex-1 pb-3.5 text-sm font-bold border-b-2 transition-colors"
+                  style={{
+                    borderColor: step === 'login' ? 'var(--kk-red)' : 'transparent',
+                    color: step === 'login' ? 'var(--kk-text)' : 'var(--kk-muted)',
+                  }}
                 >
                   Masuk ke Akun
                 </button>
@@ -334,11 +360,11 @@ export const AuthPage: React.FC<Props> = ({
                   role="tab"
                   aria-selected={step === 'register'}
                   onClick={() => switchMode('register')}
-                  className={`flex-1 pb-3.5 text-sm font-bold border-b-2 transition-colors ${
-                    step === 'register'
-                      ? 'border-[var(--kk-red)] text-[#1D1D1F]'
-                      : 'border-transparent text-[#6E7179] hover:text-[#1D1D1F]'
-                  }`}
+                  className="flex-1 pb-3.5 text-sm font-bold border-b-2 transition-colors"
+                  style={{
+                    borderColor: step === 'register' ? 'var(--kk-red)' : 'transparent',
+                    color: step === 'register' ? 'var(--kk-text)' : 'var(--kk-muted)',
+                  }}
                 >
                   Daftar Akun Baru
                 </button>
@@ -350,7 +376,7 @@ export const AuthPage: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => switchMode('login')}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6E7179] hover:text-[#1D1D1F] mb-6 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold mb-6 transition-colors text-[var(--kk-muted)] hover:text-[var(--kk-text)]"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Kembali ke Masuk ke Akun
@@ -360,13 +386,13 @@ export const AuthPage: React.FC<Props> = ({
             {/* Page Heading (no eyebrow/kicker) */}
             {step !== 'success' && (
               <div className="mb-6">
-                <h1 className="text-[26px] sm:text-[30px] font-bold tracking-[-0.025em] leading-[1.18] text-[#1D1D1F]">
+                <h1 className="text-[26px] sm:text-[30px] font-bold tracking-[-0.025em] leading-[1.18] text-[var(--kk-text)]">
                   {step === 'login' && 'Masuk ke Akun'}
                   {step === 'register' && 'Daftar Akun Baru'}
                   {step === 'forgot' && 'Lupa Akun atau Password'}
                   {step === 'reset' && 'Atur Ulang Password'}
                 </h1>
-                <p className="text-sm text-[#6E7179] mt-1.5 leading-relaxed">
+                <p className="text-sm text-[var(--kk-muted)] mt-1.5 leading-relaxed">
                   {step === 'login' && `Encore Coffee · ${selectedStore.name}`}
                   {step === 'register' && `Encore Coffee · ${selectedStore.name}`}
                   {step === 'forgot' &&
@@ -381,9 +407,14 @@ export const AuthPage: React.FC<Props> = ({
             {error && (
               <div
                 role="alert"
-                className="mb-5 p-3.5 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-xs font-medium text-[#991B1B] flex items-start gap-2.5"
+                className="mb-5 p-3.5 rounded-xl border text-xs font-medium flex items-start gap-2.5"
+                style={{
+                  backgroundColor: 'var(--kk-red-soft)',
+                  borderColor: 'var(--kk-red)',
+                  color: 'var(--kk-red)',
+                }}
               >
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#DC2626]" />
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
@@ -392,11 +423,11 @@ export const AuthPage: React.FC<Props> = ({
             {step === 'login' && (
               <form onSubmit={handleLogin} className="space-y-4">
                 <div>
-                  <label htmlFor="auth-login-ident" className="block text-[13px] font-semibold text-[#1D1D1F] mb-1.5">
+                  <label htmlFor="auth-login-ident" className="block text-[13px] font-semibold text-[var(--kk-text)] mb-1.5">
                     Email atau Nomor HP
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#767B85]" />
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--kk-muted)]" />
                     <input
                       id="auth-login-ident"
                       type="text"
@@ -412,7 +443,7 @@ export const AuthPage: React.FC<Props> = ({
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label htmlFor="auth-login-pwd" className="text-[13px] font-semibold text-[#1D1D1F]">
+                    <label htmlFor="auth-login-pwd" className="text-[13px] font-semibold text-[var(--kk-text)]">
                       Password
                     </label>
                     <button
@@ -425,7 +456,7 @@ export const AuthPage: React.FC<Props> = ({
                     </button>
                   </div>
                   <div className="relative">
-                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#767B85]" />
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--kk-muted)]" />
                     <input
                       id="auth-login-pwd"
                       type={showPwd ? 'text' : 'password'}
@@ -440,7 +471,7 @@ export const AuthPage: React.FC<Props> = ({
                       type="button"
                       onClick={() => setShowPwd((p) => !p)}
                       aria-label={showPwd ? 'Sembunyikan password' : 'Tampilkan password'}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#767B85] hover:text-[#1D1D1F] p-1"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--kk-muted)] hover:text-[var(--kk-text)] p-1"
                     >
                       {showPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -456,7 +487,7 @@ export const AuthPage: React.FC<Props> = ({
                   {loading ? 'Memproses...' : 'Masuk sekarang'}
                 </button>
 
-                <div className="pt-4 border-t border-[var(--kk-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6E7179]">
+                <div className="pt-4 border-t border-[var(--kk-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--kk-muted)]">
                   <span>
                     Baru di Encore Coffee?{' '}
                     <button
@@ -471,7 +502,7 @@ export const AuthPage: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={fillDemoAccount}
-                    className="font-semibold text-[#1D1D1F] underline underline-offset-4 hover:opacity-75 text-left sm:text-right"
+                    className="font-semibold text-[var(--kk-text)] underline underline-offset-4 hover:opacity-75 text-left sm:text-right"
                   >
                     Isi akun demo
                   </button>
@@ -483,11 +514,11 @@ export const AuthPage: React.FC<Props> = ({
             {step === 'register' && (
               <form onSubmit={handleRegister} className="space-y-4">
                 <div>
-                  <label htmlFor="auth-reg-name" className="block text-[13px] font-semibold text-[#1D1D1F] mb-1.5">
+                  <label htmlFor="auth-reg-name" className="block text-[13px] font-semibold text-[var(--kk-text)] mb-1.5">
                     Nama lengkap
                   </label>
                   <div className="relative">
-                    <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#767B85]" />
+                    <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--kk-muted)]" />
                     <input
                       id="auth-reg-name"
                       type="text"
@@ -503,11 +534,11 @@ export const AuthPage: React.FC<Props> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label htmlFor="auth-reg-email" className="block text-[13px] font-semibold text-[#1D1D1F] mb-1.5">
+                    <label htmlFor="auth-reg-email" className="block text-[13px] font-semibold text-[var(--kk-text)] mb-1.5">
                       Email aktif
                     </label>
                     <div className="relative">
-                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#767B85]" />
+                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--kk-muted)]" />
                       <input
                         id="auth-reg-email"
                         type="email"
@@ -522,11 +553,11 @@ export const AuthPage: React.FC<Props> = ({
                   </div>
 
                   <div>
-                    <label htmlFor="auth-reg-phone" className="block text-[13px] font-semibold text-[#1D1D1F] mb-1.5">
+                    <label htmlFor="auth-reg-phone" className="block text-[13px] font-semibold text-[var(--kk-text)] mb-1.5">
                       Nomor HP
                     </label>
                     <div className="relative">
-                      <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#767B85]" />
+                      <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--kk-muted)]" />
                       <input
                         id="auth-reg-phone"
                         type="tel"
@@ -541,11 +572,11 @@ export const AuthPage: React.FC<Props> = ({
                 </div>
 
                 <div>
-                  <label htmlFor="auth-reg-pwd" className="block text-[13px] font-semibold text-[#1D1D1F] mb-1.5">
+                  <label htmlFor="auth-reg-pwd" className="block text-[13px] font-semibold text-[var(--kk-text)] mb-1.5">
                     Password
                   </label>
                   <div className="relative">
-                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#767B85]" />
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--kk-muted)]" />
                     <input
                       id="auth-reg-pwd"
                       type={showPwd ? 'text' : 'password'}
@@ -560,7 +591,7 @@ export const AuthPage: React.FC<Props> = ({
                       type="button"
                       onClick={() => setShowPwd((p) => !p)}
                       aria-label={showPwd ? 'Sembunyikan password' : 'Tampilkan password'}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#767B85] hover:text-[#1D1D1F] p-1"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--kk-muted)] hover:text-[var(--kk-text)] p-1"
                     >
                       {showPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -568,11 +599,11 @@ export const AuthPage: React.FC<Props> = ({
                 </div>
 
                 <div>
-                  <label htmlFor="auth-reg-confirm" className="block text-[13px] font-semibold text-[#1D1D1F] mb-1.5">
+                  <label htmlFor="auth-reg-confirm" className="block text-[13px] font-semibold text-[var(--kk-text)] mb-1.5">
                     Ulangi password
                   </label>
                   <div className="relative">
-                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#767B85]" />
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--kk-muted)]" />
                     <input
                       id="auth-reg-confirm"
                       type={showPwd ? 'text' : 'password'}
@@ -595,7 +626,7 @@ export const AuthPage: React.FC<Props> = ({
                   {loading ? 'Mendaftarkan akun...' : 'Daftar dan masuk'}
                 </button>
 
-                <p className="pt-4 border-t border-[var(--kk-border)] text-center text-xs text-[#6E7179]">
+                <p className="pt-4 border-t border-[var(--kk-border)] text-center text-xs text-[var(--kk-muted)]">
                   Sudah terdaftar di Encore Coffee?{' '}
                   <button
                     type="button"
@@ -612,7 +643,7 @@ export const AuthPage: React.FC<Props> = ({
             {/* ── FORGOT ACCOUNT / PASSWORD ── */}
             {step === 'forgot' && (
               <form onSubmit={handleForgot} className="space-y-4">
-                <div className="p-3.5 rounded-xl bg-[#F7F7F8] border border-[var(--kk-border)] text-xs text-[#4B5058] flex items-start gap-2.5 leading-relaxed">
+                <div className="p-3.5 rounded-xl bg-[var(--kk-surface)] border border-[var(--kk-border)] text-xs text-[var(--kk-text)] flex items-start gap-2.5 leading-relaxed">
                   <KeyRound className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--kk-red)' }} />
                   <span>
                     Lupa email login Anda? Gunakan nomor HP yang terdaftar saat mendaftar untuk
@@ -621,11 +652,11 @@ export const AuthPage: React.FC<Props> = ({
                 </div>
 
                 <div>
-                  <label htmlFor="auth-forgot-ident" className="block text-[13px] font-semibold text-[#1D1D1F] mb-1.5">
+                  <label htmlFor="auth-forgot-ident" className="block text-[13px] font-semibold text-[var(--kk-text)] mb-1.5">
                     Email atau Nomor HP terdaftar
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#767B85]" />
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--kk-muted)]" />
                     <input
                       id="auth-forgot-ident"
                       type="text"
@@ -653,7 +684,14 @@ export const AuthPage: React.FC<Props> = ({
             {step === 'reset' && (
               <form onSubmit={handleReset} className="space-y-4">
                 {recoveredAccount && (
-                  <div className="p-3.5 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs text-[#065F46] space-y-0.5">
+                  <div
+                    className="p-3.5 rounded-xl border text-xs space-y-0.5"
+                    style={{
+                      backgroundColor: 'var(--kk-mint-bg)',
+                      borderColor: 'var(--kk-mint-text)',
+                      color: 'var(--kk-mint-text)',
+                    }}
+                  >
                     <div className="font-bold">Akun ditemukan: {recoveredAccount.name}</div>
                     <div>
                       Email terdaftar:{' '}
@@ -665,7 +703,7 @@ export const AuthPage: React.FC<Props> = ({
                 )}
 
                 {devResetCode && (
-                  <div className="p-3.5 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-xs text-[#92400E] flex items-center justify-between gap-3">
+                  <div className="p-3.5 rounded-xl bg-[#FFFBEB] border border-[#F59E0B] text-xs text-[#92400E] flex items-center justify-between gap-3">
                     <div>
                       <div className="font-bold">Kode OTP Pemulihan (Demo)</div>
                       <div className="text-[11px] text-[#B45309] mt-0.5">
@@ -683,7 +721,7 @@ export const AuthPage: React.FC<Props> = ({
                 )}
 
                 <div>
-                  <label htmlFor="auth-reset-code" className="block text-[13px] font-semibold text-[#1D1D1F] mb-1.5">
+                  <label htmlFor="auth-reset-code" className="block text-[13px] font-semibold text-[var(--kk-text)] mb-1.5">
                     Kode OTP 6 digit
                   </label>
                   <input
@@ -695,16 +733,16 @@ export const AuthPage: React.FC<Props> = ({
                     value={resetCode}
                     onChange={(e) => setResetCode(e.target.value)}
                     required
-                    className="w-full h-12 px-4 rounded-xl border border-[#D4D8E0] bg-white font-mono text-lg tracking-[0.3em] text-center text-[#1D1D1F] focus:outline-none focus:border-[var(--kk-red)] focus:ring-2 focus:ring-[var(--kk-red)]/15"
+                    className="w-full h-12 px-4 rounded-xl border border-[var(--kk-border)] bg-[var(--kk-card-bg)] font-mono text-lg tracking-[0.3em] text-center text-[var(--kk-text)] focus:outline-none focus:border-[var(--kk-red)] focus:ring-2 focus:ring-[var(--kk-red)]/15"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="auth-reset-pwd" className="block text-[13px] font-semibold text-[#1D1D1F] mb-1.5">
+                  <label htmlFor="auth-reset-pwd" className="block text-[13px] font-semibold text-[var(--kk-text)] mb-1.5">
                     Password baru
                   </label>
                   <div className="relative">
-                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#767B85]" />
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--kk-muted)]" />
                     <input
                       id="auth-reset-pwd"
                       type={showPwd ? 'text' : 'password'}
@@ -719,7 +757,7 @@ export const AuthPage: React.FC<Props> = ({
                       type="button"
                       onClick={() => setShowPwd((p) => !p)}
                       aria-label={showPwd ? 'Sembunyikan password' : 'Tampilkan password'}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#767B85] hover:text-[#1D1D1F] p-1"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--kk-muted)] hover:text-[var(--kk-text)] p-1"
                     >
                       {showPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>

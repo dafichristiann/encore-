@@ -11,13 +11,16 @@ export type ColorBlindMode =
   | 'tritanopia'
   | 'achromatopsia'
   | 'eye_comfort'
+  | 'dark_mode'
   | 'custom';
 
-export type SurfaceTone = 'white' | 'warm_cream' | 'soft_gray';
+export type ThemeMode = 'light' | 'dark';
+export type SurfaceTone = 'white' | 'warm_cream' | 'soft_gray' | 'dark_espresso' | 'dark_charcoal';
 export type FontScale = 'normal' | 'large' | 'xlarge';
 
 export interface ColorVisionSettings {
   mode: ColorBlindMode;
+  themeMode: ThemeMode;
   redChannel: number;
   greenChannel: number;
   blueChannel: number;

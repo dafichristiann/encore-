@@ -151,10 +151,10 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
 
   if (!isBackendOnline) {
     return (
-      <div className="rounded-3xl bg-white border border-[var(--kk-border)] p-8 text-center space-y-3">
+      <div className="rounded-3xl bg-[var(--kk-card-bg)] border border-[var(--kk-border)] p-8 text-center space-y-3">
         <AlertCircle className="w-10 h-10 mx-auto" style={{ color: 'var(--kk-red)' }} />
-        <h2 className="text-lg font-bold text-[#1D1D1F]">Backend Golang & PostgreSQL Belum Terhubung</h2>
-        <p className="text-xs text-[#6E7179] max-w-md mx-auto leading-relaxed">
+        <h2 className="text-lg font-bold text-[var(--kk-text)]">Backend Golang & PostgreSQL Belum Terhubung</h2>
+        <p className="text-xs text-[var(--kk-muted)] max-w-md mx-auto leading-relaxed">
           Panel Admin memerlukan koneksi ke server Golang (`http://localhost:8080`) dan database PostgreSQL.
           Pastikan `.env` di `kopi-kenangan-backend` terisi dan jalankan `go run ./cmd/server`.
         </p>
@@ -349,11 +349,11 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
             { label: 'Voucher Aktif', value: String(data.stats.active_vouchers) },
             { label: 'Status Outlet', value: data.store.is_open ? 'BUKA' : 'TUTUP' },
           ].map((card) => (
-            <div key={card.label} className="rounded-2xl bg-white border border-[var(--kk-border)] p-4">
-              <div className="text-xs text-[#6E7179]">{card.label}</div>
+            <div key={card.label} className="rounded-2xl bg-[var(--kk-card-bg)] border border-[var(--kk-border)] p-4">
+              <div className="text-xs text-[var(--kk-muted)]">{card.label}</div>
               <div
                 className="text-xl font-bold mt-1"
-                style={card.accent ? { color: 'var(--kk-red)' } : { color: '#1D1D1F' }}
+                style={card.accent ? { color: 'var(--kk-red)' } : { color: 'var(--kk-text)' }}
               >
                 {card.value}
               </div>
@@ -366,16 +366,16 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
       {section === 'orders' && data && (
         <div className="space-y-3">
           {data.orders.length === 0 ? (
-            <div className="rounded-2xl bg-white border border-[var(--kk-border)] p-8 text-center text-sm text-[#6E7179]">
+            <div className="rounded-2xl bg-[var(--kk-card-bg)] border border-[var(--kk-border)] p-8 text-center text-sm text-[var(--kk-muted)]">
               Belum ada pesanan masuk.
             </div>
           ) : (
             data.orders.map((ord) => (
-              <div key={ord.id} className="rounded-2xl bg-white border border-[var(--kk-border)] p-4 space-y-3">
+              <div key={ord.id} className="rounded-2xl bg-[var(--kk-card-bg)] border border-[var(--kk-border)] p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="font-bold text-sm text-[#1D1D1F]">{ord.receipt_number}</span>
-                    <span className="text-xs text-[#6E7179] ml-2">
+                    <span className="font-bold text-sm text-[var(--kk-text)]">{ord.receipt_number}</span>
+                    <span className="text-xs text-[var(--kk-muted)] ml-2">
                       · {ord.customer_name || 'Pelanggan'} · {ord.mode === 'dine_in' ? 'DINE IN' : 'PICKUP'} · Kode {ord.pickup_code}
                     </span>
                   </div>
@@ -388,7 +388,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                 </div>
 
                 {ord.order_items && ord.order_items.length > 0 && (
-                  <div className="text-xs text-[#6E7179] bg-[#F7F7F8] rounded-xl p-3 space-y-1">
+                  <div className="text-xs text-[var(--kk-muted)] bg-[var(--kk-surface)] rounded-xl p-3 space-y-1">
                     {ord.order_items.map((it) => (
                       <div key={it.id} className="flex justify-between">
                         <span>
@@ -402,8 +402,8 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <div className="text-xs">
-                    <span className="text-[#6E7179]">Total QRIS: </span>
-                    <strong className="text-sm text-[#1D1D1F]">{formatRupiah(ord.grand_total)}</strong>
+                    <span className="text-[var(--kk-muted)]">Total QRIS: </span>
+                    <strong className="text-sm text-[var(--kk-text)]">{formatRupiah(ord.grand_total)}</strong>
                     {ord.voucher_code && (
                       <span className="ml-2 font-semibold" style={{ color: 'var(--kk-mint-text)' }}>
                         (Voucher: {ord.voucher_code})
@@ -459,7 +459,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
       {section === 'products' && data && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h2 className="font-bold text-base text-[#1D1D1F]">Daftar Produk & Merchandise ({data.products.length})</h2>
+            <h2 className="font-bold text-base text-[var(--kk-text)]">Daftar Produk & Merchandise ({data.products.length})</h2>
             <button
               onClick={() =>
                 setEditingProduct({
@@ -485,8 +485,8 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
           </div>
 
           {editingProduct && (
-            <div className="rounded-2xl bg-white border-2 border-[#A67C52] p-5 space-y-3">
-              <h3 className="font-bold text-sm text-[#1D1D1F]">
+            <div className="rounded-2xl bg-[var(--kk-card-bg)] border-2 border-[#A67C52] p-5 space-y-3">
+              <h3 className="font-bold text-sm text-[var(--kk-text)]">
                 {editingProduct.id ? `Edit Produk: ${editingProduct.name}` : 'Tambah Produk Baru'}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -495,7 +495,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                   <input
                     value={editingProduct.name || ''}
                     onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#EAECEF] rounded-xl"
+                    className="w-full px-3 py-2 border border-[var(--kk-border)] rounded-xl"
                   />
                 </div>
                 <div>
@@ -504,7 +504,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                     value={editingProduct.bundle_code || ''}
                     onChange={(e) => setEditingProduct({ ...editingProduct, bundle_code: e.target.value.toUpperCase() })}
                     placeholder="CTH: KKM_NEW"
-                    className="w-full px-3 py-2 border border-[#EAECEF] rounded-xl uppercase"
+                    className="w-full px-3 py-2 border border-[var(--kk-border)] rounded-xl uppercase"
                   />
                 </div>
                 <div>
@@ -512,7 +512,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                   <select
                     value={editingProduct.category_id}
                     onChange={(e) => setEditingProduct({ ...editingProduct, category_id: Number(e.target.value) })}
-                    className="w-full px-3 py-2 border border-[#EAECEF] rounded-xl bg-white"
+                    className="w-full px-3 py-2 border border-[var(--kk-border)] rounded-xl bg-[var(--kk-card-bg)]"
                   >
                     {data.categories.map((c) => (
                       <option key={c.group_id} value={c.group_id}>
@@ -528,7 +528,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                     onChange={(e) =>
                       setEditingProduct({ ...editingProduct, type: e.target.value as Product['type'] })
                     }
-                    className="w-full px-3 py-2 border border-[#EAECEF] rounded-xl bg-white"
+                    className="w-full px-3 py-2 border border-[var(--kk-border)] rounded-xl bg-[var(--kk-card-bg)]"
                   >
                     <option value="Drink">Drink</option>
                     <option value="Food">Food</option>
@@ -541,7 +541,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                     type="number"
                     value={editingProduct.price ?? 0}
                     onChange={(e) => setEditingProduct({ ...editingProduct, price: Number(e.target.value) })}
-                    className="w-full px-3 py-2 border border-[#EAECEF] rounded-xl"
+                    className="w-full px-3 py-2 border border-[var(--kk-border)] rounded-xl"
                   />
                 </div>
                 <div>
@@ -554,7 +554,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                         badge: (e.target.value || null) as Product['badge'],
                       })
                     }
-                    className="w-full px-3 py-2 border border-[#EAECEF] rounded-xl bg-white"
+                    className="w-full px-3 py-2 border border-[var(--kk-border)] rounded-xl bg-[var(--kk-card-bg)]"
                   >
                     <option value="">Tanpa Badge</option>
                     <option value="New">New</option>
@@ -567,7 +567,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                   <select
                     value={editingProduct.image || ''}
                     onChange={(e) => setEditingProduct({ ...editingProduct, image: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#EAECEF] rounded-xl bg-white"
+                    className="w-full px-3 py-2 border border-[var(--kk-border)] rounded-xl bg-[var(--kk-card-bg)]"
                   >
                     {PRODUCT_IMAGE_CHOICES.map((img) => (
                       <option key={img} value={img}>
@@ -599,14 +599,14 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                   <input
                     value={editingProduct.description || ''}
                     onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#EAECEF] rounded-xl"
+                    className="w-full px-3 py-2 border border-[var(--kk-border)] rounded-xl"
                   />
                 </div>
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   onClick={() => setEditingProduct(null)}
-                  className="px-4 py-2 rounded-xl border border-[#EAECEF] text-xs font-bold"
+                  className="px-4 py-2 rounded-xl border border-[var(--kk-border)] text-xs font-bold"
                 >
                   Batal
                 </button>
@@ -651,17 +651,17 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
             {data.products.map((p) => (
               <div
                 key={p.id}
-                className="rounded-2xl bg-white border border-[var(--kk-border)] p-3.5 flex items-center justify-between gap-3"
+                className="rounded-2xl bg-[var(--kk-card-bg)] border border-[var(--kk-border)] p-3.5 flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
                     src={p.image || '/assets/products/encore-signature-aren.jpg'}
                     alt={p.name}
-                    className="w-14 h-14 object-contain rounded-xl bg-[#FAFAFB] border border-[#EAECEF] shrink-0"
+                    className="w-14 h-14 object-contain rounded-xl bg-[var(--kk-surface)] border border-[var(--kk-border)] shrink-0"
                   />
                   <div className="min-w-0">
-                    <div className="font-bold text-sm text-[#1D1D1F] truncate">{p.name}</div>
-                    <div className="text-xs text-[#6E7179]">
+                    <div className="font-bold text-sm text-[var(--kk-text)] truncate">{p.name}</div>
+                    <div className="text-xs text-[var(--kk-muted)]">
                       {p.category} · {formatRupiah(p.price)} {p.is_sold_out ? '· SOLD OUT' : ''}
                     </div>
                   </div>
@@ -669,7 +669,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     onClick={() => setEditingProduct(p)}
-                    className="p-2 rounded-xl border border-[#EAECEF] hover:border-[#A67C52] text-[#1D1D1F]"
+                    className="p-2 rounded-xl border border-[var(--kk-border)] hover:border-[#A67C52] text-[var(--kk-text)]"
                     title="Edit"
                   >
                     <Pencil className="w-3.5 h-3.5" />
@@ -683,7 +683,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                         showToast('err', (err as Error).message);
                       }
                     }}
-                    className="p-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50"
+                    className="p-2 rounded-xl border border-[var(--kk-red)] text-[var(--kk-red)] hover:bg-[var(--kk-red-soft)] hover:bg-red-50"
                     title="Hapus"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -699,7 +699,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
       {section === 'categories' && data && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h2 className="font-bold text-base text-[#1D1D1F]">Kategori Menu</h2>
+            <h2 className="font-bold text-base text-[var(--kk-text)]">Kategori Menu</h2>
             <button
               onClick={() =>
                 setEditingCategory({
@@ -717,18 +717,18 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
           </div>
 
           {editingCategory && (
-            <div className="rounded-2xl bg-white border-2 border-[#A67C52] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="rounded-2xl bg-[var(--kk-card-bg)] border-2 border-[#A67C52] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <input
                 placeholder="Kode (cth: tea)"
                 value={editingCategory.group_code || ''}
                 onChange={(e) => setEditingCategory({ ...editingCategory, group_code: e.target.value })}
-                className="px-3 py-2 border border-[#EAECEF] rounded-xl"
+                className="px-3 py-2 border border-[var(--kk-border)] rounded-xl"
               />
               <input
                 placeholder="Nama Kategori"
                 value={editingCategory.group_name || ''}
                 onChange={(e) => setEditingCategory({ ...editingCategory, group_name: e.target.value })}
-                className="px-3 py-2 border border-[#EAECEF] rounded-xl"
+                className="px-3 py-2 border border-[var(--kk-border)] rounded-xl"
               />
               <div className="flex gap-2">
                 <button
@@ -754,7 +754,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                 </button>
                 <button
                   onClick={() => setEditingCategory(null)}
-                  className="px-3 py-2 rounded-xl border border-[#EAECEF] font-bold"
+                  className="px-3 py-2 rounded-xl border border-[var(--kk-border)] font-bold"
                 >
                   Batal
                 </button>
@@ -766,16 +766,16 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
             {data.categories.map((c) => (
               <div
                 key={c.group_id}
-                className="rounded-2xl bg-white border border-[var(--kk-border)] p-4 flex items-center justify-between"
+                className="rounded-2xl bg-[var(--kk-card-bg)] border border-[var(--kk-border)] p-4 flex items-center justify-between"
               >
                 <div>
-                  <div className="font-bold text-sm text-[#1D1D1F]">{c.group_name}</div>
-                  <div className="text-xs text-[#6E7179]">Kode: {c.group_code}</div>
+                  <div className="font-bold text-sm text-[var(--kk-text)]">{c.group_name}</div>
+                  <div className="text-xs text-[var(--kk-muted)]">Kode: {c.group_code}</div>
                 </div>
                 <div className="flex gap-1.5">
                   <button
                     onClick={() => setEditingCategory(c)}
-                    className="p-2 rounded-xl border border-[#EAECEF]"
+                    className="p-2 rounded-xl border border-[var(--kk-border)]"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
@@ -788,7 +788,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                         showToast('err', (err as Error).message);
                       }
                     }}
-                    className="p-2 rounded-xl border border-red-200 text-red-600"
+                    className="p-2 rounded-xl border border-[var(--kk-red)] text-[var(--kk-red)] hover:bg-[var(--kk-red-soft)]"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -805,7 +805,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
           {/* Vouchers */}
           <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <h2 className="font-bold text-base text-[#1D1D1F] flex items-center gap-2">
+              <h2 className="font-bold text-base text-[var(--kk-text)] flex items-center gap-2">
                 <Ticket className="w-4 h-4" style={{ color: 'var(--kk-red)' }} /> Voucher Diskon
               </h2>
               <button
@@ -829,19 +829,19 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
             </div>
 
             {editingVoucher && (
-              <div className="rounded-2xl bg-white border-2 border-[#A67C52] p-4 space-y-2.5 text-xs">
+              <div className="rounded-2xl bg-[var(--kk-card-bg)] border-2 border-[#A67C52] p-4 space-y-2.5 text-xs">
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     placeholder="Kode (cth: KOPI20)"
                     value={editingVoucher.code || ''}
                     onChange={(e) => setEditingVoucher({ ...editingVoucher, code: e.target.value.toUpperCase() })}
-                    className="px-3 py-2 border border-[#EAECEF] rounded-xl uppercase"
+                    className="px-3 py-2 border border-[var(--kk-border)] rounded-xl uppercase"
                   />
                   <input
                     placeholder="Judul Voucher"
                     value={editingVoucher.title || ''}
                     onChange={(e) => setEditingVoucher({ ...editingVoucher, title: e.target.value })}
-                    className="px-3 py-2 border border-[#EAECEF] rounded-xl"
+                    className="px-3 py-2 border border-[var(--kk-border)] rounded-xl"
                   />
                   <input
                     type="number"
@@ -850,20 +850,20 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                     onChange={(e) =>
                       setEditingVoucher({ ...editingVoucher, discountAmount: Number(e.target.value) })
                     }
-                    className="px-3 py-2 border border-[#EAECEF] rounded-xl"
+                    className="px-3 py-2 border border-[var(--kk-border)] rounded-xl"
                   />
                   <input
                     type="number"
                     placeholder="Minimal Belanja"
                     value={editingVoucher.minSpend ?? 0}
                     onChange={(e) => setEditingVoucher({ ...editingVoucher, minSpend: Number(e.target.value) })}
-                    className="px-3 py-2 border border-[#EAECEF] rounded-xl"
+                    className="px-3 py-2 border border-[var(--kk-border)] rounded-xl"
                   />
                 </div>
                 <div className="flex justify-end gap-2">
                   <button
                     onClick={() => setEditingVoucher(null)}
-                    className="px-3 py-1.5 rounded-xl border border-[#EAECEF] font-bold"
+                    className="px-3 py-1.5 rounded-xl border border-[var(--kk-border)] font-bold"
                   >
                     Batal
                   </button>
@@ -899,20 +899,20 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
             {data.vouchers.map((v) => (
               <div
                 key={v.id}
-                className="rounded-2xl bg-white border border-[var(--kk-border)] p-4 flex items-center justify-between gap-3"
+                className="rounded-2xl bg-[var(--kk-card-bg)] border border-[var(--kk-border)] p-4 flex items-center justify-between gap-3"
               >
                 <div>
-                  <div className="font-bold text-sm text-[#1D1D1F]">
+                  <div className="font-bold text-sm text-[var(--kk-text)]">
                     {v.code} · <span style={{ color: 'var(--kk-red)' }}>-{formatRupiah(v.discountAmount)}</span>
                   </div>
-                  <div className="text-xs text-[#6E7179]">
+                  <div className="text-xs text-[var(--kk-muted)]">
                     {v.title} · Min. {formatRupiah(v.minSpend)} · Terpakai {v.used_count ?? 0}/{v.usage_limit ?? 1000}
                   </div>
                 </div>
                 <div className="flex gap-1.5">
                   <button
                     onClick={() => setEditingVoucher(v)}
-                    className="p-2 rounded-xl border border-[#EAECEF]"
+                    className="p-2 rounded-xl border border-[var(--kk-border)]"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
@@ -925,7 +925,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                         showToast('err', (err as Error).message);
                       }
                     }}
-                    className="p-2 rounded-xl border border-red-200 text-red-600"
+                    className="p-2 rounded-xl border border-[var(--kk-red)] text-[var(--kk-red)] hover:bg-[var(--kk-red-soft)]"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -937,7 +937,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
           {/* Hero Promo Banners */}
           <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <h2 className="font-bold text-base text-[#1D1D1F] flex items-center gap-2">
+              <h2 className="font-bold text-base text-[var(--kk-text)] flex items-center gap-2">
                 <Megaphone className="w-4 h-4 text-[#A67C52]" /> Banner Promo Beranda
               </h2>
               <button
@@ -959,29 +959,29 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
             </div>
 
             {editingPromo && (
-              <div className="rounded-2xl bg-white border-2 border-[#A67C52] p-4 space-y-2.5 text-xs">
+              <div className="rounded-2xl bg-[var(--kk-card-bg)] border-2 border-[#A67C52] p-4 space-y-2.5 text-xs">
                 <input
                   placeholder="Tag (cth: Menu Baru!)"
                   value={editingPromo.tag || ''}
                   onChange={(e) => setEditingPromo({ ...editingPromo, tag: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#EAECEF] rounded-xl"
+                  className="w-full px-3 py-2 border border-[var(--kk-border)] rounded-xl"
                 />
                 <input
                   placeholder="Judul Banner"
                   value={editingPromo.title || ''}
                   onChange={(e) => setEditingPromo({ ...editingPromo, title: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#EAECEF] rounded-xl"
+                  className="w-full px-3 py-2 border border-[var(--kk-border)] rounded-xl"
                 />
                 <input
                   placeholder="Subjudul"
                   value={editingPromo.subtitle || ''}
                   onChange={(e) => setEditingPromo({ ...editingPromo, subtitle: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#EAECEF] rounded-xl"
+                  className="w-full px-3 py-2 border border-[var(--kk-border)] rounded-xl"
                 />
                 <div className="flex justify-end gap-2">
                   <button
                     onClick={() => setEditingPromo(null)}
-                    className="px-3 py-1.5 rounded-xl border border-[#EAECEF] font-bold"
+                    className="px-3 py-1.5 rounded-xl border border-[var(--kk-border)] font-bold"
                   >
                     Batal
                   </button>
@@ -1015,17 +1015,17 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
             {data.promos.map((pr) => (
               <div
                 key={pr.id}
-                className="rounded-2xl bg-white border border-[var(--kk-border)] p-4 flex items-center justify-between gap-3"
+                className="rounded-2xl bg-[var(--kk-card-bg)] border border-[var(--kk-border)] p-4 flex items-center justify-between gap-3"
               >
                 <div>
                   <div className="text-[11px] font-bold text-[#A67C52]">{pr.tag}</div>
-                  <div className="font-bold text-sm text-[#1D1D1F]">{pr.title}</div>
-                  <div className="text-xs text-[#6E7179]">{pr.subtitle}</div>
+                  <div className="font-bold text-sm text-[var(--kk-text)]">{pr.title}</div>
+                  <div className="text-xs text-[var(--kk-muted)]">{pr.subtitle}</div>
                 </div>
                 <div className="flex gap-1.5">
                   <button
                     onClick={() => setEditingPromo(pr)}
-                    className="p-2 rounded-xl border border-[#EAECEF]"
+                    className="p-2 rounded-xl border border-[var(--kk-border)]"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
@@ -1038,7 +1038,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                         showToast('err', (err as Error).message);
                       }
                     }}
-                    className="p-2 rounded-xl border border-red-200 text-red-600"
+                    className="p-2 rounded-xl border border-[var(--kk-red)] text-[var(--kk-red)] hover:bg-[var(--kk-red-soft)]"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -1051,8 +1051,8 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
 
       {/* STORE & QRIS SETTINGS */}
       {section === 'store' && storeForm && (
-        <div className="rounded-3xl bg-white border border-[var(--kk-border)] p-6 space-y-5">
-          <h2 className="font-bold text-base text-[#1D1D1F]">Pengaturan Outlet Ruko Fünf & Merchant QRIS</h2>
+        <div className="rounded-3xl bg-[var(--kk-card-bg)] border border-[var(--kk-border)] p-6 space-y-5">
+          <h2 className="font-bold text-base text-[var(--kk-text)]">Pengaturan Outlet Ruko Fünf & Merchant QRIS</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div>
@@ -1060,7 +1060,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
               <input
                 value={storeForm.name}
                 onChange={(e) => setStoreForm({ ...storeForm, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-[#EAECEF] rounded-xl"
+                className="w-full px-3.5 py-2.5 border border-[var(--kk-border)] rounded-xl"
               />
             </div>
             <div>
@@ -1068,7 +1068,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
               <input
                 value={storeForm.phone}
                 onChange={(e) => setStoreForm({ ...storeForm, phone: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-[#EAECEF] rounded-xl"
+                className="w-full px-3.5 py-2.5 border border-[var(--kk-border)] rounded-xl"
               />
             </div>
             <div className="md:col-span-2">
@@ -1076,7 +1076,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
               <input
                 value={storeForm.address}
                 onChange={(e) => setStoreForm({ ...storeForm, address: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-[#EAECEF] rounded-xl"
+                className="w-full px-3.5 py-2.5 border border-[var(--kk-border)] rounded-xl"
               />
             </div>
             <div>
@@ -1084,7 +1084,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
               <input
                 value={storeForm.open_status}
                 onChange={(e) => setStoreForm({ ...storeForm, open_status: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-[#EAECEF] rounded-xl"
+                className="w-full px-3.5 py-2.5 border border-[var(--kk-border)] rounded-xl"
               />
             </div>
             <div>
@@ -1093,7 +1093,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                 type="number"
                 value={storeForm.waiting_time}
                 onChange={(e) => setStoreForm({ ...storeForm, waiting_time: Number(e.target.value) })}
-                className="w-full px-3.5 py-2.5 border border-[#EAECEF] rounded-xl"
+                className="w-full px-3.5 py-2.5 border border-[var(--kk-border)] rounded-xl"
               />
             </div>
             <div>
@@ -1101,7 +1101,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
               <input
                 value={settingsForm.qris_merchant_name || ''}
                 onChange={(e) => setSettingsForm({ ...settingsForm, qris_merchant_name: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-[#EAECEF] rounded-xl"
+                className="w-full px-3.5 py-2.5 border border-[var(--kk-border)] rounded-xl"
               />
             </div>
             <div>
@@ -1109,7 +1109,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
               <input
                 value={settingsForm.qris_nmid || ''}
                 onChange={(e) => setSettingsForm({ ...settingsForm, qris_nmid: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-[#EAECEF] rounded-xl"
+                className="w-full px-3.5 py-2.5 border border-[var(--kk-border)] rounded-xl"
               />
             </div>
           </div>

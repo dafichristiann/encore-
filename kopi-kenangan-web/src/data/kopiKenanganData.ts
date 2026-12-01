@@ -33,6 +33,7 @@ export const STORES: Store[] = [SINGLE_STORE];
 export const COLOR_VISION_PRESETS: Record<ColorBlindMode, ColorVisionSettings> = {
   normal: {
     mode: 'normal',
+    themeMode: 'light',
     redChannel: 100,
     greenChannel: 100,
     blueChannel: 100,
@@ -48,6 +49,7 @@ export const COLOR_VISION_PRESETS: Record<ColorBlindMode, ColorVisionSettings> =
   },
   protanopia: {
     mode: 'protanopia',
+    themeMode: 'light',
     redChannel: 65,
     greenChannel: 105,
     blueChannel: 120,
@@ -63,6 +65,7 @@ export const COLOR_VISION_PRESETS: Record<ColorBlindMode, ColorVisionSettings> =
   },
   deuteranopia: {
     mode: 'deuteranopia',
+    themeMode: 'light',
     redChannel: 105,
     greenChannel: 70,
     blueChannel: 120,
@@ -78,6 +81,7 @@ export const COLOR_VISION_PRESETS: Record<ColorBlindMode, ColorVisionSettings> =
   },
   tritanopia: {
     mode: 'tritanopia',
+    themeMode: 'light',
     redChannel: 115,
     greenChannel: 105,
     blueChannel: 65,
@@ -93,6 +97,7 @@ export const COLOR_VISION_PRESETS: Record<ColorBlindMode, ColorVisionSettings> =
   },
   achromatopsia: {
     mode: 'achromatopsia',
+    themeMode: 'light',
     redChannel: 100,
     greenChannel: 100,
     blueChannel: 100,
@@ -108,6 +113,7 @@ export const COLOR_VISION_PRESETS: Record<ColorBlindMode, ColorVisionSettings> =
   },
   eye_comfort: {
     mode: 'eye_comfort',
+    themeMode: 'light',
     redChannel: 102,
     greenChannel: 96,
     blueChannel: 78,
@@ -121,8 +127,25 @@ export const COLOR_VISION_PRESETS: Record<ColorBlindMode, ColorVisionSettings> =
     fontScale: 'normal',
     highContrast: false,
   },
+  dark_mode: {
+    mode: 'dark_mode',
+    themeMode: 'dark',
+    redChannel: 100,
+    greenChannel: 98,
+    blueChannel: 88,
+    warmth: 10,
+    primaryAccent: '#F05A63',
+    successColor: '#4ADE80',
+    infoColor: '#38BDF8',
+    textColor: '#F7F3EE',
+    mutedTextColor: '#C4BAB0',
+    surfaceTone: 'dark_espresso',
+    fontScale: 'normal',
+    highContrast: false,
+  },
   custom: {
     mode: 'custom',
+    themeMode: 'light',
     redChannel: 100,
     greenChannel: 100,
     blueChannel: 100,

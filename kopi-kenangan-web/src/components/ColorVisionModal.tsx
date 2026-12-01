@@ -7,13 +7,20 @@ import {
   Eye,
   Heart,
   MapPin,
+  Moon,
   RotateCcw,
   ShoppingBag,
   Sun,
   Type,
   X,
 } from 'lucide-react';
-import type { ColorBlindMode, ColorVisionSettings, FontScale, SurfaceTone } from '../types/api';
+import type {
+  ColorBlindMode,
+  ColorVisionSettings,
+  FontScale,
+  SurfaceTone,
+  ThemeMode,
+} from '../types/api';
 import { COLOR_VISION_PRESETS } from '../data/kopiKenanganData';
 import {
   computeColorMatrixValues,
@@ -22,6 +29,7 @@ import {
   isMatrixFilterActive,
   pickContrastText,
   SURFACE_PRESETS,
+  switchThemeMode,
 } from '../utils/colorAccessibility';
 
 interface Props {
@@ -32,7 +40,8 @@ interface Props {
 }
 
 const MODE_OPTIONS: { id: ColorBlindMode; label: string; desc: string }[] = [
-  { id: 'normal', label: 'Normal (Standar)', desc: 'Palet asli Encore Coffee' },
+  { id: 'normal', label: 'Normal (Terang)', desc: 'Palet siang standar Encore Coffee' },
+  { id: 'dark_mode', label: 'Mode Malam (Dark)', desc: 'Latar espresso gelap & teks krem lembut' },
   { id: 'protanopia', label: 'Protanopia (Merah)', desc: 'Biru kontras tinggi & amber pengganti merah' },
   { id: 'deuteranopia', label: 'Deuteranopia (Hijau)', desc: 'Biru royal & emas pengganti merah-hijau' },
   { id: 'tritanopia', label: 'Tritanopia (Biru)', desc: 'Crimson & deep teal pengganti biru-kuning' },
@@ -40,22 +49,41 @@ const MODE_OPTIONS: { id: ColorBlindMode; label: string; desc: string }[] = [
   { id: 'eye_comfort', label: 'Kenyamanan Mata (Warm)', desc: 'Latar krem hangat & kurangi cahaya biru' },
 ];
 
-const PRIMARY_SWATCHES = ['#D42C36', '#005AB5', '#1D4ED8', '#0F766E', '#7C3AED', '#9E4731'];
-const SUCCESS_SWATCHES = ['#2E7D32', '#B45309', '#92400E', '#0F766E', '#0369A1', '#374151'];
-const INFO_SWATCHES = ['#0E7490', '#0284C7', '#BE123C', '#4338CA', '#0F766E', '#4B5563'];
+const PRIMARY_SWATCHES_LIGHT = ['#D42C36', '#005AB5', '#1D4ED8', '#0F766E', '#7C3AED', '#9E4731'];
+const PRIMARY_SWATCHES_DARK = ['#F05A63', '#60A5FA', '#2DD4BF', '#A78BFA', '#E58A6E', '#FBBF24'];
 
-const TEXT_SWATCHES = [
+const SUCCESS_SWATCHES_LIGHT = ['#2E7D32', '#B45309', '#92400E', '#0F766E', '#0369A1', '#374151'];
+const SUCCESS_SWATCHES_DARK = ['#4ADE80', '#FBBF24', '#2DD4BF', '#38BDF8', '#A7F3D0', '#D1D5DB'];
+
+const INFO_SWATCHES_LIGHT = ['#0E7490', '#0284C7', '#BE123C', '#4338CA', '#0F766E', '#4B5563'];
+const INFO_SWATCHES_DARK = ['#38BDF8', '#22D3EE', '#FDA4AF', '#818CF8', '#2DD4BF', '#9CA3AF'];
+
+const TEXT_SWATCHES_LIGHT = [
   { hex: '#1D1D1F', name: 'Arang' },
   { hex: '#000000', name: 'Hitam' },
   { hex: '#2A221E', name: 'Espresso' },
   { hex: '#1E293B', name: 'Slate' },
 ];
 
-const MUTED_SWATCHES = [
+const TEXT_SWATCHES_DARK = [
+  { hex: '#F7F3EE', name: 'Krem' },
+  { hex: '#FFFFFF', name: 'Putih' },
+  { hex: '#E2E8F0', name: 'Perak' },
+  { hex: '#FDE68A', name: 'Hangat' },
+];
+
+const MUTED_SWATCHES_LIGHT = [
   { hex: '#595D66', name: 'Abu Standar' },
   { hex: '#374151', name: 'Abu Gelap' },
-  { hex: '#4D413A', name: 'Cokelat Hangat' },
-  { hex: '#1D1D1F', name: 'Kontras Penuh' },
+  { hex: '#4D413A', name: 'Cokelat' },
+  { hex: '#1D1D1F', name: 'Kontras' },
+];
+
+const MUTED_SWATCHES_DARK = [
+  { hex: '#C4BAB0', name: 'Krem Redup' },
+  { hex: '#CBD5E1', name: 'Abu Terang' },
+  { hex: '#E5E7EB', name: 'Netral' },
+  { hex: '#FFFFFF', name: 'Kontras' },
 ];
 
 export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, onChange }) => {
@@ -70,6 +98,20 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
 
   const selectPreset = (mode: ColorBlindMode) => {
     onChange({ ...COLOR_VISION_PRESETS[mode] });
+  };
+
+  const handleThemeSwitch = (theme: ThemeMode) => {
+    onChange(switchThemeMode(settings, theme));
+  };
+
+  const selectSurfaceTone = (tone: SurfaceTone) => {
+    const preset = SURFACE_PRESETS[tone];
+    const switched = switchThemeMode(settings, preset.theme);
+    onChange({
+      ...switched,
+      mode: 'custom',
+      surfaceTone: tone,
+    });
   };
 
   const updateField = <K extends keyof ColorVisionSettings>(
@@ -95,6 +137,13 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
   };
 
   const activeSurface = SURFACE_PRESETS[settings.surfaceTone] ?? SURFACE_PRESETS.white;
+  const isDark = settings.themeMode === 'dark' || activeSurface.theme === 'dark';
+  const primarySwatches = isDark ? PRIMARY_SWATCHES_DARK : PRIMARY_SWATCHES_LIGHT;
+  const successSwatches = isDark ? SUCCESS_SWATCHES_DARK : SUCCESS_SWATCHES_LIGHT;
+  const infoSwatches = isDark ? INFO_SWATCHES_DARK : INFO_SWATCHES_LIGHT;
+  const textSwatches = isDark ? TEXT_SWATCHES_DARK : TEXT_SWATCHES_LIGHT;
+  const mutedSwatches = isDark ? MUTED_SWATCHES_DARK : MUTED_SWATCHES_LIGHT;
+
   const ctaTextHex = pickContrastText(settings.primaryAccent);
   const ctaRatio = getContrastRatio(ctaTextHex, settings.primaryAccent);
   const bodyTextRatio = getContrastRatio(settings.textColor, activeSurface.cardBg);
@@ -119,7 +168,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
           />
 
           <motion.div
@@ -157,10 +206,10 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                 </div>
                 <div className="min-w-0">
                   <h2 id="color-vision-modal-title" className="font-bold text-base leading-snug">
-                    Aksesibilitas Warna, Kanal RGB & Kenyamanan Mata
+                    Mode Terang/Malam, Aksesibilitas Warna & RGB
                   </h2>
                   <p className="text-xs mt-0.5" style={{ color: 'var(--kk-muted)' }}>
-                    Atur kanal R/G/B, ganti warna merah/hijau/biru pada ikon, tombol, badge, font, dan latar
+                    Atur Mode Terang atau Malam, kanal R/G/B, serta warna ikon, tombol, badge, dan font
                   </p>
                 </div>
               </div>
@@ -176,7 +225,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
 
             {/* Body */}
             <div className="overflow-y-auto p-5 md:p-6 space-y-6">
-              {/* Real-time Live Preview */}
+              {/* Theme Switcher + Real-time Live Preview */}
               <div
                 className="rounded-2xl border p-4 space-y-3"
                 style={{
@@ -185,9 +234,31 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                 }}
               >
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wide">
-                    Pratinjau Langsung (Ikon, Tombol, Font & Filter RGB)
-                  </span>
+                  <div className="flex items-center gap-1.5 p-1 rounded-xl border" style={{ borderColor: 'var(--kk-border)', backgroundColor: 'var(--kk-card-bg)' }}>
+                    {([
+                      { id: 'light' as ThemeMode, label: 'Mode Terang', icon: Sun },
+                      { id: 'dark' as ThemeMode, label: 'Mode Malam', icon: Moon },
+                    ]).map((opt) => {
+                      const active = settings.themeMode === opt.id;
+                      const Icon = opt.icon;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => handleThemeSwitch(opt.id)}
+                          className="px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-all"
+                          style={{
+                            backgroundColor: active ? 'var(--kk-red)' : 'transparent',
+                            color: active ? 'var(--kk-on-red)' : 'var(--kk-text)',
+                          }}
+                        >
+                          <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
                   <div className="flex items-center gap-1.5 text-[11px] font-semibold">
                     <span
                       className="px-2 py-0.5 rounded-md border"
@@ -217,7 +288,11 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                   className="rounded-xl border p-4 space-y-3"
                   style={{
                     backgroundColor: activeSurface.cardBg,
-                    borderColor: settings.highContrast ? settings.textColor : activeSurface.border,
+                    borderColor: settings.highContrast
+                      ? isDark
+                        ? '#FAF5EE'
+                        : '#1D1D1F'
+                      : activeSurface.border,
                     filter: matrixActive ? 'url(#kk-rgb-preview-filter)' : undefined,
                   }}
                 >
@@ -249,7 +324,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                         Kopi Aren Signature
                       </h3>
                       <p className="text-xs mt-0.5" style={{ color: 'var(--kk-muted)' }}>
-                        Contoh font deskripsi & ikon di atas latar {activeSurface.label.toLowerCase()}.
+                        Pratinjau font, ikon, dan tombol di atas latar {activeSurface.label.toLowerCase()}.
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -262,7 +337,10 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t" style={{ borderColor: 'var(--kk-border)' }}>
+                  <div
+                    className="flex items-center justify-between gap-2 pt-2 border-t"
+                    style={{ borderColor: 'var(--kk-border)' }}
+                  >
                     <span className="font-bold text-sm" style={{ color: 'var(--kk-red)' }}>
                       Rp18.000
                     </span>
@@ -292,7 +370,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
 
                 {(bodyTextRatio < 4.5 || mutedRatio < 4.5) && (
                   <p className="text-xs font-semibold" style={{ color: 'var(--kk-red)' }}>
-                    Catatan kontras: rasio teks dengan latar saat ini di bawah 4.5:1. Pilih warna font lebih gelap atau aktifkan Mode Kontras Tinggi agar tetap nyaman dibaca.
+                    Catatan kontras: rasio teks dengan latar di bawah 4.5:1. Pilih warna font kontras atau aktifkan Mode Kontras Tinggi.
                   </p>
                 )}
               </div>
@@ -300,7 +378,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
               {/* Preset Modes */}
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wide mb-2.5">
-                  1. Mode Preset Buta Warna & Kenyamanan Mata
+                  1. Mode Preset Tampilan & Buta Warna
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {MODE_OPTIONS.map((opt) => {
@@ -365,7 +443,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                   {
                     label: 'Red (Kanal Merah)',
                     key: 'redChannel' as const,
-                    color: '#C81E32',
+                    color: isDark ? '#F87171' : '#C81E32',
                     value: settings.redChannel,
                     min: 30,
                     max: 150,
@@ -373,7 +451,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                   {
                     label: 'Green (Kanal Hijau)',
                     key: 'greenChannel' as const,
-                    color: '#15803D',
+                    color: isDark ? '#4ADE80' : '#15803D',
                     value: settings.greenChannel,
                     min: 30,
                     max: 150,
@@ -381,7 +459,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                   {
                     label: 'Blue (Kanal Biru)',
                     key: 'blueChannel' as const,
-                    color: '#1D4ED8',
+                    color: isDark ? '#60A5FA' : '#1D4ED8',
                     value: settings.blueChannel,
                     min: 30,
                     max: 150,
@@ -438,21 +516,21 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                     desc: 'Otomatis menyesuaikan warna teks di atas tombol agar kontras tetap tinggi',
                     key: 'primaryAccent' as const,
                     value: settings.primaryAccent,
-                    swatches: PRIMARY_SWATCHES,
+                    swatches: primarySwatches,
                   },
                   {
                     title: 'Pengganti Hijau (Badge Baru, Status Sukses, Voucher & Koneksi)',
                     desc: 'Mengubah semua label sukses, stok tersedia, dan ikon centang',
                     key: 'successColor' as const,
                     value: settings.successColor,
-                    swatches: SUCCESS_SWATCHES,
+                    swatches: successSwatches,
                   },
                   {
                     title: 'Pengganti Biru / Teal (Indikator Pickup, Info & Status Antrean)',
                     desc: 'Untuk pengguna tritanopia atau yang sensitif terhadap warna biru terang',
                     key: 'infoColor' as const,
                     value: settings.infoColor,
-                    swatches: INFO_SWATCHES,
+                    swatches: infoSwatches,
                   },
                 ].map((group) => (
                   <div
@@ -482,7 +560,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                             }`}
                             style={{
                               backgroundColor: hex,
-                              borderColor: selected ? 'var(--kk-text)' : '#FFFFFF',
+                              borderColor: selected ? 'var(--kk-text)' : isDark ? '#383F4D' : '#FFFFFF',
                             }}
                           />
                         );
@@ -504,7 +582,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
               <div className="space-y-3">
                 <h3 className="text-xs font-bold uppercase tracking-wide flex items-center gap-1.5">
                   <Type className="w-3.5 h-3.5" style={{ color: 'var(--kk-red)' }} aria-hidden="true" />
-                  4. Warna Font, Latar Kenyamanan & Ukuran Teks
+                  4. Warna Font, Latar Terang/Gelap & Ukuran Teks
                 </h3>
 
                 {/* Primary & Muted Font Color */}
@@ -515,7 +593,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                   >
                     <div className="text-xs font-bold">Font Utama & Ikon Netral</div>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      {TEXT_SWATCHES.map((sw) => {
+                      {textSwatches.map((sw) => {
                         const selected = settings.textColor.toLowerCase() === sw.hex.toLowerCase();
                         return (
                           <button
@@ -530,7 +608,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                             }}
                           >
                             <span
-                              className="w-2.5 h-2.5 rounded-full inline-block"
+                              className="w-2.5 h-2.5 rounded-full inline-block border border-black/15"
                               style={{ backgroundColor: sw.hex }}
                             />
                             {sw.name}
@@ -554,7 +632,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                   >
                     <div className="text-xs font-bold">Font Sekunder & Deskripsi</div>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      {MUTED_SWATCHES.map((sw) => {
+                      {mutedSwatches.map((sw) => {
                         const selected = settings.mutedTextColor.toLowerCase() === sw.hex.toLowerCase();
                         return (
                           <button
@@ -569,7 +647,7 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                             }}
                           >
                             <span
-                              className="w-2.5 h-2.5 rounded-full inline-block"
+                              className="w-2.5 h-2.5 rounded-full inline-block border border-black/15"
                               style={{ backgroundColor: sw.hex }}
                             />
                             {sw.name}
@@ -589,13 +667,13 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                 </div>
 
                 {/* Page Ground & Font Scale */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3">
                   <div
                     className="p-3.5 rounded-xl border space-y-2"
                     style={{ borderColor: 'var(--kk-border)', backgroundColor: 'var(--kk-card-bg)' }}
                   >
-                    <div className="text-xs font-bold">Latar Halaman & Kartu</div>
-                    <div className="grid grid-cols-3 gap-1.5">
+                    <div className="text-xs font-bold">Latar Halaman & Kartu (Terang / Malam)</div>
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
                       {(Object.keys(SURFACE_PRESETS) as SurfaceTone[]).map((tone) => {
                         const preset = SURFACE_PRESETS[tone];
                         const active = settings.surfaceTone === tone;
@@ -603,15 +681,18 @@ export const ColorVisionModal: React.FC<Props> = ({ isOpen, onClose, settings, o
                           <button
                             key={tone}
                             type="button"
-                            onClick={() => updateField('surfaceTone', tone)}
+                            onClick={() => selectSurfaceTone(tone)}
                             className="p-2 rounded-lg border text-left transition-all"
                             style={{
-                              borderColor: active ? 'var(--kk-red)' : 'var(--kk-border)',
+                              borderColor: active ? 'var(--kk-red)' : preset.border,
                               backgroundColor: preset.bg,
-                              color: '#1D1D1F',
+                              color: preset.theme === 'dark' ? '#F7F3EE' : '#1D1D1F',
                             }}
                           >
                             <div className="text-[11px] font-bold leading-tight">{preset.label}</div>
+                            <div className="text-[10px] opacity-75 mt-0.5 leading-tight">
+                              {preset.theme === 'dark' ? 'Malam' : 'Terang'}
+                            </div>
                           </button>
                         );
                       })}

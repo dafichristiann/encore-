@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
-import { ArrowLeft, Eye, LogIn, MapPin, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, Eye, LogIn, MapPin, Moon, ShieldCheck, ShoppingBag, Sun } from 'lucide-react';
 import type {
   ActiveOrder,
   CartItem,
@@ -41,6 +41,7 @@ import {
   FONT_SCALE_MAP,
   isMatrixFilterActive,
   normalizeColorVisionSettings,
+  switchThemeMode,
 } from './utils/colorAccessibility';
 
 const COLOR_VISION_STORAGE_KEY = 'kk_color_vision_v2';
@@ -260,7 +261,13 @@ export function App() {
     });
     root.style.fontSize = FONT_SCALE_MAP[colorSettings.fontScale]?.rootPercent ?? '100%';
     root.dataset.highContrast = colorSettings.highContrast ? 'true' : 'false';
+    root.dataset.theme = colorSettings.themeMode;
+    root.style.colorScheme = colorSettings.themeMode;
   }, [colorSettings]);
+
+  const handleToggleTheme = useCallback(() => {
+    setColorSettings((prev) => switchThemeMode(prev, prev.themeMode === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const handleToggleFavorite = (id: number) => {
     setFavorites((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -381,6 +388,8 @@ export function App() {
             }
             onAuthSuccess={handleAuthSuccess}
             onOpenColorVision={() => setIsColorModalOpen(true)}
+            themeMode={colorSettings.themeMode}
+            onToggleTheme={handleToggleTheme}
             selectedStore={selectedStore}
             vouchers={vouchers}
             isBackendOnline={isBackendOnline}
@@ -405,6 +414,22 @@ export function App() {
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={handleToggleTheme}
+                  aria-label={colorSettings.themeMode === 'dark' ? 'Aktifkan Mode Terang' : 'Aktifkan Mode Malam'}
+                  title={colorSettings.themeMode === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Malam'}
+                  className="flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-xl border border-[var(--kk-border)] text-xs font-bold transition-colors cursor-pointer"
+                  style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
+                >
+                  {colorSettings.themeMode === 'dark' ? (
+                    <Sun className="w-4 h-4 shrink-0" style={{ color: 'var(--kk-red)' }} aria-hidden="true" />
+                  ) : (
+                    <Moon className="w-4 h-4 shrink-0" style={{ color: 'var(--kk-red)' }} aria-hidden="true" />
+                  )}
+                  <span className="hidden sm:inline">
+                    {colorSettings.themeMode === 'dark' ? 'Terang' : 'Malam'}
+                  </span>
+                </button>
                 <button
                   onClick={() => setIsColorModalOpen(true)}
                   title="Preferensi Aksesibilitas Buta Warna & RGB"
@@ -532,6 +557,23 @@ export function App() {
                     <span className="hidden lg:inline">Masuk</span>
                   </button>
                 )}
+
+                <button
+                  onClick={handleToggleTheme}
+                  aria-label={colorSettings.themeMode === 'dark' ? 'Aktifkan Mode Terang' : 'Aktifkan Mode Malam'}
+                  title={colorSettings.themeMode === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Malam'}
+                  className="p-2.5 rounded-2xl border border-[var(--kk-border)] flex items-center gap-1.5 text-xs font-bold"
+                  style={{ backgroundColor: 'var(--kk-card-bg)', color: 'var(--kk-text)' }}
+                >
+                  {colorSettings.themeMode === 'dark' ? (
+                    <Sun className="w-4 h-4" style={{ color: 'var(--kk-red)' }} aria-hidden="true" />
+                  ) : (
+                    <Moon className="w-4 h-4" style={{ color: 'var(--kk-red)' }} aria-hidden="true" />
+                  )}
+                  <span className="hidden xl:inline">
+                    {colorSettings.themeMode === 'dark' ? 'Terang' : 'Malam'}
+                  </span>
+                </button>
 
                 <button
                   onClick={() => setIsColorModalOpen(true)}

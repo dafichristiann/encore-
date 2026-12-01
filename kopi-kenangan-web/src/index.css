@@ -28,6 +28,8 @@
   --encore-terracotta: #B85D43;
   --encore-cream: #FAF5EE;
   --encore-espresso: #2A221E;
+  --encore-wordmark: #2A221E;
+  --encore-tagline: #B85D43;
   --kk-red: #D42C36;
   --kk-red-dark: #B51F28;
   --kk-red-soft: #FCEBEC;
@@ -55,6 +57,13 @@
     background-color: var(--kk-bg);
     color: var(--kk-text);
     caret-color: var(--kk-red);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  input,
+  select,
+  textarea {
+    color: var(--kk-text);
   }
 
   a[href],

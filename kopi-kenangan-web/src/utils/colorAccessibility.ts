@@ -1,12 +1,21 @@
-import type { ColorVisionSettings, FontScale, SurfaceTone } from '../types/api';
+import type { ColorVisionSettings, FontScale, SurfaceTone, ThemeMode } from '../types/api';
 
 export const SURFACE_PRESETS: Record<
   SurfaceTone,
-  { label: string; desc: string; bg: string; cardBg: string; surface: string; border: string }
+  {
+    label: string;
+    desc: string;
+    theme: ThemeMode;
+    bg: string;
+    cardBg: string;
+    surface: string;
+    border: string;
+  }
 > = {
   white: {
     label: 'Putih Bersih',
-    desc: 'Latar standar terang',
+    desc: 'Latar terang standar',
+    theme: 'light',
     bg: '#FFFFFF',
     cardBg: '#FFFFFF',
     surface: '#F7F7F8',
@@ -15,6 +24,7 @@ export const SURFACE_PRESETS: Record<
   warm_cream: {
     label: 'Krem Hangat',
     desc: 'Mengurangi silau putih',
+    theme: 'light',
     bg: '#FAF5EE',
     cardBg: '#FFFDF9',
     surface: '#F3ECE2',
@@ -22,11 +32,30 @@ export const SURFACE_PRESETS: Record<
   },
   soft_gray: {
     label: 'Abu Lembut',
-    desc: 'Kontras teduh di layar',
+    desc: 'Kontras teduh siang hari',
+    theme: 'light',
     bg: '#F3F4F6',
     cardBg: '#FAFAFB',
     surface: '#E6E8EC',
     border: '#D7DCE3',
+  },
+  dark_espresso: {
+    label: 'Espresso Gelap',
+    desc: 'Mode malam hangat kopi',
+    theme: 'dark',
+    bg: '#14110F',
+    cardBg: '#1D1815',
+    surface: '#28211C',
+    border: '#3E332C',
+  },
+  dark_charcoal: {
+    label: 'Arang Malam',
+    desc: 'Mode malam netral kontras',
+    theme: 'dark',
+    bg: '#111317',
+    cardBg: '#1A1D23',
+    surface: '#252932',
+    border: '#383F4D',
   },
 };
 
@@ -38,6 +67,7 @@ export const FONT_SCALE_MAP: Record<FontScale, { label: string; rootPercent: str
 
 export const DEFAULT_COLOR_VISION: ColorVisionSettings = {
   mode: 'normal',
+  themeMode: 'light',
   redChannel: 100,
   greenChannel: 100,
   blueChannel: 100,
@@ -50,6 +80,43 @@ export const DEFAULT_COLOR_VISION: ColorVisionSettings = {
   surfaceTone: 'white',
   fontScale: 'normal',
   highContrast: false,
+};
+
+const LIGHT_TO_DARK_ACCENTS: Record<string, string> = {
+  '#d42c36': '#F05A63',
+  '#9e4731': '#E58A6E',
+  '#c81e32': '#FB7185',
+  '#005ab5': '#60A5FA',
+  '#1d4ed8': '#60A5FA',
+  '#0f766e': '#2DD4BF',
+  '#7c3aed': '#A78BFA',
+  '#1f2937': '#E5E7EB',
+  '#2e7d32': '#4ADE80',
+  '#2b6947': '#4ADE80',
+  '#b45309': '#FBBF24',
+  '#92400e': '#FBBF24',
+  '#0e7490': '#38BDF8',
+  '#0e667a': '#38BDF8',
+  '#0369a1': '#38BDF8',
+  '#be123c': '#FDA4AF',
+  '#374151': '#D1D5DB',
+  '#4b5563': '#9CA3AF',
+};
+
+const DARK_TO_LIGHT_ACCENTS: Record<string, string> = {
+  '#f05a63': '#D42C36',
+  '#e58a6e': '#9E4731',
+  '#fb7185': '#C81E32',
+  '#60a5fa': '#005AB5',
+  '#2dd4bf': '#0F766E',
+  '#a78bfa': '#7C3AED',
+  '#e5e7eb': '#1F2937',
+  '#4ade80': '#2E7D32',
+  '#fbbf24': '#B45309',
+  '#38bdf8': '#0E7490',
+  '#fda4af': '#BE123C',
+  '#d1d5db': '#374151',
+  '#9ca3af': '#4B5563',
 };
 
 function parseHexRgb(hex: string): [number, number, number] {
@@ -108,43 +175,100 @@ export function darkenHex(hex: string, factor = 0.82): string {
   return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
 }
 
-/** Merges potentially partial stored settings with defaults. */
-export function normalizeColorVisionSettings(
-  raw: Partial<ColorVisionSettings> | null | undefined
-): ColorVisionSettings {
-  if (!raw || typeof raw !== 'object') return { ...DEFAULT_COLOR_VISION };
-  return {
-    ...DEFAULT_COLOR_VISION,
-    ...raw,
-    redChannel: clampNum(raw.redChannel, 30, 150, DEFAULT_COLOR_VISION.redChannel),
-    greenChannel: clampNum(raw.greenChannel, 30, 150, DEFAULT_COLOR_VISION.greenChannel),
-    blueChannel: clampNum(raw.blueChannel, 30, 150, DEFAULT_COLOR_VISION.blueChannel),
-    warmth: clampNum(raw.warmth, 0, 40, DEFAULT_COLOR_VISION.warmth),
-    surfaceTone: raw.surfaceTone && raw.surfaceTone in SURFACE_PRESETS ? raw.surfaceTone : 'white',
-    fontScale: raw.fontScale && raw.fontScale in FONT_SCALE_MAP ? raw.fontScale : 'normal',
-  };
-}
-
 function clampNum(val: unknown, min: number, max: number, fallback: number): number {
   const num = typeof val === 'number' && Number.isFinite(val) ? val : fallback;
   return Math.max(min, Math.min(max, Math.round(num)));
 }
 
+/** Merges potentially partial stored settings with defaults. */
+export function normalizeColorVisionSettings(
+  raw: Partial<ColorVisionSettings> | null | undefined
+): ColorVisionSettings {
+  if (!raw || typeof raw !== 'object') return { ...DEFAULT_COLOR_VISION };
+  const surfaceTone: SurfaceTone =
+    raw.surfaceTone && raw.surfaceTone in SURFACE_PRESETS ? raw.surfaceTone : 'white';
+  const inferredTheme = SURFACE_PRESETS[surfaceTone].theme;
+  return {
+    ...DEFAULT_COLOR_VISION,
+    ...raw,
+    themeMode: raw.themeMode === 'dark' || raw.themeMode === 'light' ? raw.themeMode : inferredTheme,
+    redChannel: clampNum(raw.redChannel, 30, 150, DEFAULT_COLOR_VISION.redChannel),
+    greenChannel: clampNum(raw.greenChannel, 30, 150, DEFAULT_COLOR_VISION.greenChannel),
+    blueChannel: clampNum(raw.blueChannel, 30, 150, DEFAULT_COLOR_VISION.blueChannel),
+    warmth: clampNum(raw.warmth, 0, 40, DEFAULT_COLOR_VISION.warmth),
+    surfaceTone,
+    fontScale: raw.fontScale && raw.fontScale in FONT_SCALE_MAP ? raw.fontScale : 'normal',
+  };
+}
+
+/** Switches smoothly between Light Mode and Dark Mode while preserving contrast and accessibility choices. */
+export function switchThemeMode(
+  current: ColorVisionSettings,
+  targetTheme: ThemeMode
+): ColorVisionSettings {
+  if (targetTheme === current.themeMode && SURFACE_PRESETS[current.surfaceTone].theme === targetTheme) {
+    return current;
+  }
+
+  const mapAccent = (hex: string, table: Record<string, string>) =>
+    table[hex.toLowerCase()] ?? hex;
+
+  if (targetTheme === 'dark') {
+    const nextSurface: SurfaceTone =
+      SURFACE_PRESETS[current.surfaceTone].theme === 'dark' ? current.surfaceTone : 'dark_espresso';
+    const currentTextLum = getRelativeLuminance(current.textColor);
+    const currentMutedLum = getRelativeLuminance(current.mutedTextColor);
+    return {
+      ...current,
+      themeMode: 'dark',
+      mode: current.mode === 'normal' ? 'dark_mode' : current.mode,
+      surfaceTone: nextSurface,
+      textColor: currentTextLum < 0.35 ? '#F7F3EE' : current.textColor,
+      mutedTextColor: currentMutedLum < 0.35 ? '#C4BAB0' : current.mutedTextColor,
+      primaryAccent: mapAccent(current.primaryAccent, LIGHT_TO_DARK_ACCENTS),
+      successColor: mapAccent(current.successColor, LIGHT_TO_DARK_ACCENTS),
+      infoColor: mapAccent(current.infoColor, LIGHT_TO_DARK_ACCENTS),
+    };
+  }
+
+  const nextSurface: SurfaceTone =
+    SURFACE_PRESETS[current.surfaceTone].theme === 'light' ? current.surfaceTone : 'white';
+  const currentTextLum = getRelativeLuminance(current.textColor);
+  const currentMutedLum = getRelativeLuminance(current.mutedTextColor);
+  return {
+    ...current,
+    themeMode: 'light',
+    mode: current.mode === 'dark_mode' ? 'normal' : current.mode,
+    surfaceTone: nextSurface,
+    textColor: currentTextLum > 0.45 ? '#1D1D1F' : current.textColor,
+    mutedTextColor: currentMutedLum > 0.45 ? '#595D66' : current.mutedTextColor,
+    primaryAccent: mapAccent(current.primaryAccent, DARK_TO_LIGHT_ACCENTS),
+    successColor: mapAccent(current.successColor, DARK_TO_LIGHT_ACCENTS),
+    infoColor: mapAccent(current.infoColor, DARK_TO_LIGHT_ACCENTS),
+  };
+}
+
 export function computeCssVars(settings: ColorVisionSettings): Record<string, string> {
   const surface = SURFACE_PRESETS[settings.surfaceTone] ?? SURFACE_PRESETS.white;
+  const isDark = surface.theme === 'dark' || settings.themeMode === 'dark';
+  const softAlpha = isDark ? 0.22 : 0.13;
   const mutedColor = settings.highContrast ? settings.textColor : settings.mutedTextColor;
-  const borderColor = settings.highContrast ? settings.textColor : surface.border;
+  const borderColor = settings.highContrast
+    ? isDark
+      ? '#FAF5EE'
+      : '#1D1D1F'
+    : surface.border;
 
   return {
     '--kk-red': settings.primaryAccent,
     '--kk-red-dark': darkenHex(settings.primaryAccent),
-    '--kk-red-soft': hexToSoftBg(settings.primaryAccent, 0.13),
+    '--kk-red-soft': hexToSoftBg(settings.primaryAccent, softAlpha),
     '--kk-on-red': pickContrastText(settings.primaryAccent),
     '--kk-mint-text': settings.successColor,
-    '--kk-mint-bg': hexToSoftBg(settings.successColor, 0.13),
+    '--kk-mint-bg': hexToSoftBg(settings.successColor, softAlpha),
     '--kk-on-mint': pickContrastText(settings.successColor),
     '--kk-teal': settings.infoColor,
-    '--kk-teal-soft': hexToSoftBg(settings.infoColor, 0.13),
+    '--kk-teal-soft': hexToSoftBg(settings.infoColor, softAlpha),
     '--kk-on-teal': pickContrastText(settings.infoColor),
     '--kk-text': settings.textColor,
     '--kk-muted': mutedColor,
@@ -153,6 +277,8 @@ export function computeCssVars(settings: ColorVisionSettings): Record<string, st
     '--kk-card-bg': surface.cardBg,
     '--kk-surface': surface.surface,
     '--kk-border': borderColor,
+    '--encore-wordmark': isDark ? '#FAF5EE' : '#2A221E',
+    '--encore-tagline': isDark ? '#E89B82' : '#B85D43',
   };
 }
 
