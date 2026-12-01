@@ -100,12 +100,12 @@ func MigrateAndSeed(ctx context.Context, pool *pgxpool.Pool, schemaSQL string) e
 func seedStore(ctx context.Context, pool *pgxpool.Pool) error {
 	_, err := pool.Exec(ctx, `
 		INSERT INTO stores (code, name, alias, category, address, phone, latitude, longitude, distance_str, is_open, open_status, order_msg, open_time, close_time, waiting_time)
-		VALUES ('RUKO.FUNF', 'Ruko Fünf', 'Kopi Kenangan Ruko Fünf', 'Shop House',
+		VALUES ('RUKO.FUNF', 'Ruko Fünf', 'Encore Coffee Ruko Fünf', 'Shop House',
 		        'Ruko Fünf, Blok A No. 5, Pusat Kuliner & Bisnis', '0817 9875 555',
 		        '-6.902412', '107.669412', '0.2 KM', true,
 		        'BUKA · Tutup pukul 22:00', 'Siap melayani Dine In & Pickup',
 		        '07:00:00', '22:00:00', 8)
-		ON CONFLICT (code) DO NOTHING
+		ON CONFLICT (code) DO UPDATE SET alias = EXCLUDED.alias
 	`)
 	return err
 }
@@ -120,7 +120,7 @@ func seedCategoriesAndProducts(ctx context.Context, pool *pgxpool.Pool) error {
 		{"baru", "Baru!", 2},
 		{"coffee", "Coffee", 3},
 		{"non_coffee", "Non Coffee", 4},
-		{"frappe", "Kenangan Frappe", 5},
+		{"frappe", "Encore Frappe", 5},
 		{"food", "Makanan", 6},
 		{"merch", "Merchandise", 7},
 	}
@@ -154,14 +154,14 @@ func seedCategoriesAndProducts(ctx context.Context, pool *pgxpool.Pool) error {
 		visual    string
 		sortOrder int
 	}{
-		{"coffee", "BLB", "Drink", "Bluebericano", "Perpaduan segar espresso khas Kopi Kenangan dengan sirup blueberry yang manis-asam menyegarkan.", 19000, nil, ptrStr("New"), "/assets/products/bluebericano.jpg", true, `{"cupType":"iced-clear","topColor":"#4A2511","midColor":"#7B3F22","bottomColor":"#5B2A86"}`, 1},
+		{"coffee", "BLB", "Drink", "Bluebericano", "Perpaduan segar espresso khas Encore Coffee dengan sirup blueberry yang manis-asam menyegarkan.", 19000, nil, ptrStr("New"), "/assets/products/bluebericano.jpg", true, `{"cupType":"iced-clear","topColor":"#4A2511","midColor":"#7B3F22","bottomColor":"#5B2A86"}`, 1},
 		{"coffee", "STR", "Drink", "Strawbericano", "Americano dingin berpadu dengan kesegaran buah stroberi yang ringan dan aromatik.", 19000, nil, ptrStr("New"), "/assets/products/strawbericano.jpg", false, `{"cupType":"iced-clear","topColor":"#4A2511","midColor":"#8B3A2B","bottomColor":"#C81E32"}`, 2},
 		{"coffee", "CCL", "Drink", "Creamy Cheesecake Latte", "Espresso signature dipadukan dengan susu creamy dan krim cheesecake gurih yang lembut.", 22000, nil, ptrStr("New"), "/assets/products/cheesecake-latte.jpg", false, `{"cupType":"iced-clear","topColor":"#6F3E22","midColor":"#D7B594","bottomColor":"#F5EFE6"}`, 3},
-		{"coffee", "MCB", "Drink", "Mocha Caramel", "Perpaduan cokelat kaya rasa, saus karamel, dan espresso dengan sentuhan renyah Beng-Beng.", 26000, nil, nil, "/assets/products/mocha-caramel.jpg", false, `{"cupType":"iced-clear","topColor":"#7B4F37","midColor":"#5B3422","bottomColor":"#3A1E12"}`, 4},
-		{"coffee", "KKM", "Drink", "Kopi Kenangan Mantan", "Kopi susu dengan gula aren asli Indonesia, manis dan pahit yang pas seperti kenangan.", 18000, ptrInt64(24000), ptrStr("Best Seller"), "/assets/products/kopi-kenangan-mantan.jpg", true, `{"cupType":"iced-black","topColor":"#C59B6D","midColor":"#8B5A2B","bottomColor":"#231F20"}`, 5},
+		{"coffee", "MCB", "Drink", "Mocha Caramel", "Perpaduan cokelat kaya rasa, saus karamel, dan espresso dengan sentuhan renyah karamel.", 26000, nil, nil, "/assets/products/mocha-caramel.jpg", false, `{"cupType":"iced-clear","topColor":"#7B4F37","midColor":"#5B3422","bottomColor":"#3A1E12"}`, 4},
+		{"coffee", "KKM", "Drink", "Encore Aren Signature", "Kopi susu signature dengan gula aren asli Indonesia, manis lembut dan espresso seimbang khas Encore Coffee.", 18000, ptrInt64(24000), ptrStr("Best Seller"), "/assets/products/encore-signature-aren.jpg", true, `{"cupType":"iced-black","topColor":"#C59B6D","midColor":"#8B5A2B","bottomColor":"#231F20"}`, 5},
 		{"coffee", "KLSK", "Drink", "Kopi Klasik", "Kopi lembut klasik khas Indonesia dengan rasa autentik yang menenangkan.", 15000, nil, nil, "/assets/products/kopi-klasik.jpg", false, `{"cupType":"iced-clear","topColor":"#A97850","midColor":"#C9A482","bottomColor":"#EAD7C3"}`, 6},
 		{"coffee", "DSIS", "Drink", "Dua Shot Iced Shaken", "Double shot espresso dikocok dingin dengan susu segar dan sentuhan gula aren.", 24000, nil, ptrStr("Best Seller"), "/assets/products/dua-shot-shaken.jpg", false, `{"cupType":"iced-black"}`, 7},
-		{"coffee", "OAT_KKM", "Drink", "Oatside Kopi Kenangan Mantan", "Kopi susu gula aren signature dengan susu oat Oatside yang creamy dan plant-based.", 25000, nil, ptrStr("New"), "/assets/products/oatside-mantan.jpg", false, `{"cupType":"iced-clear"}`, 8},
+		{"coffee", "OAT_KKM", "Drink", "Oatside Encore Aren", "Kopi susu gula aren signature dengan susu oat Oatside yang creamy dan plant-based.", 25000, nil, ptrStr("New"), "/assets/products/oatside-encore-aren.jpg", false, `{"cupType":"iced-clear"}`, 8},
 		{"coffee", "HZL", "Drink", "Hazelnut Latte", "Espresso Arabica berpadu susu segar dan sirup hazelnut panggang yang wangi.", 24000, nil, nil, "/assets/products/hazelnut-latte.jpg", false, `{"cupType":"iced-clear"}`, 9},
 		{"coffee", "SLT_C", "Drink", "Salted Caramel Latte", "Keseimbangan espresso lembut, susu segar, dan saus karamel gurih manis.", 25000, nil, nil, "/assets/products/salted-caramel-latte.jpg", false, `{"cupType":"iced-clear"}`, 10},
 		{"non_coffee", "MTC", "Drink", "Matcha Espresso", "Matcha Jepang premium berlapis susu segar dan shot espresso yang seimbang.", 25000, nil, ptrStr("Best Seller"), "/assets/products/matcha-espresso.jpg", true, `{"cupType":"iced-clear","topColor":"#5C8D3E","midColor":"#79A852","bottomColor":"#4A2B18"}`, 11},
@@ -173,22 +173,25 @@ func seedCategoriesAndProducts(ctx context.Context, pool *pgxpool.Pool) error {
 		{"frappe", "FRP_MC", "Drink", "Mocha Chip Frappe", "Ice blended cokelat espresso dengan cokelat chip renyah dan whipped cream.", 31000, nil, ptrStr("Best Seller"), "/assets/products/mocha-chip-frappe.jpg", false, `{"cupType":"frappe"}`, 17},
 		{"frappe", "FRP_CH", "Drink", "Cheesecake Cream Frappe", "Frappe lembut rasa cheesecake gurih manis dengan topping krim keju.", 32000, nil, ptrStr("New"), "/assets/products/cheesecake-frappe.jpg", false, `{"cupType":"frappe"}`, 18},
 		{"frappe", "FRP_MT", "Drink", "Matcha Cream Frappe", "Ice blended Uji Matcha segar dengan whipped cream lembut di atasnya.", 30000, nil, nil, "/assets/products/matcha-frappe.jpg", false, `{"cupType":"frappe"}`, 19},
-		{"promo", "PDB_001", "Drink", "Combo Duo Mantan", "2x Es Kopi Kenangan Mantan (Regular) lebih hemat untuk dinikmati berdua.", 32000, ptrInt64(48000), ptrStr("Promo"), "/assets/products/combo-duo-mantan.jpg", false, `{"cupType":"iced-black","topColor":"#D42C36","midColor":"#8B5A2B","bottomColor":"#1E1E1E"}`, 20},
+		{"promo", "PDB_001", "Drink", "Combo Duo Encore", "2x Es Encore Aren Signature (Regular) lebih hemat untuk dinikmati berdua.", 32000, ptrInt64(48000), ptrStr("Promo"), "/assets/products/combo-duo-encore.jpg", false, `{"cupType":"iced-black","topColor":"#D42C36","midColor":"#8B5A2B","bottomColor":"#1E1E1E"}`, 20},
 		{"promo", "CMB_BERI", "Drink", "Combo Segar Berry Duo", "1x Bluebericano + 1x Strawbericano dengan harga spesial Ruko Fünf.", 33000, ptrInt64(38000), ptrStr("Promo"), "/assets/products/combo-berry-duo.jpg", false, `{"cupType":"iced-clear"}`, 21},
 		{"promo", "CMB_PAGI", "Drink", "Combo Ngopi & Roti", "1x Kopi Klasik (Regular) + 1x Roti Susu Gula Aren hangat.", 26000, ptrInt64(31000), ptrStr("Promo"), "/assets/products/combo-ngopi-roti.jpg", false, `{"cupType":"iced-clear"}`, 22},
 		{"food", "ROT_01", "Food", "Roti Susu Gula Aren", "Roti panggang lembut dengan isian krim susu dan saus gula aren hangat.", 16000, nil, ptrStr("New"), "/assets/products/roti-gula-aren.jpg", false, `{"cupType":"food","topColor":"#D99B52","midColor":"#B87430","bottomColor":"#8B4F1C"}`, 23},
 		{"food", "ROT_02", "Food", "Roti Martabak Cokelat Keju", "Roti empuk isi cokelat lumer dan keju parut gurih manis.", 18000, nil, ptrStr("Best Seller"), "/assets/products/roti-cokelat-keju.jpg", false, `{"cupType":"food"}`, 24},
 		{"food", "ROT_03", "Food", "Butter Croissant", "Croissant renyah berlapis mentega Prancis, cocok teman ngopi pagi.", 22000, nil, nil, "/assets/products/butter-croissant.jpg", false, `{"cupType":"food"}`, 25},
-		{"merch", "MRC_TUM_BLK", "Merch", "Kenangan Matte Tumbler 500ml", "Tumbler stainless steel double-wall menjaga suhu minuman dingin 12 jam dan panas 8 jam.", 149000, ptrInt64(179000), ptrStr("Best Seller"), "/assets/products/tumbler-matte-black.jpg", true, `{"cupType":"merch","topColor":"#1F1F23","midColor":"#2D2D34","bottomColor":"#D42C36"}`, 26},
-		{"merch", "MRC_TUM_RED", "Merch", "Heart Signature Cup Tumbler", "Tumbler edisi khusus dengan logo hati Kopi Kenangan dan sedotan reusable.", 119000, nil, ptrStr("New"), "/assets/products/tumbler-red.jpg", false, `{"cupType":"merch","topColor":"#D42C36","midColor":"#B51F28","bottomColor":"#FFFFFF"}`, 27},
-		{"merch", "MRC_TUM_MIN", "Merch", "Kenangan Mini Travel Mug 350ml", "Travel mug ringkas anti-tumpah untuk dibawa ke kampus atau kantor.", 99000, ptrInt64(125000), ptrStr("Promo"), "/assets/products/tumbler-mini-espresso.jpg", false, `{"cupType":"merch"}`, 28},
+		{"merch", "MRC_TUM_BLK", "Merch", "Encore Matte Tumbler 500ml", "Tumbler stainless steel double-wall menjaga suhu minuman dingin 12 jam dan panas 8 jam.", 149000, ptrInt64(179000), ptrStr("Best Seller"), "/assets/products/tumbler-matte-black.jpg", true, `{"cupType":"merch","topColor":"#1F1F23","midColor":"#2D2D34","bottomColor":"#D42C36"}`, 26},
+		{"merch", "MRC_TUM_RED", "Merch", "Encore Terracotta Cup Tumbler", "Tumbler edisi khusus dengan emblem Encore Coffee dan sedotan reusable.", 119000, nil, ptrStr("New"), "/assets/products/tumbler-red.jpg", false, `{"cupType":"merch","topColor":"#D42C36","midColor":"#B51F28","bottomColor":"#FFFFFF"}`, 27},
+		{"merch", "MRC_TUM_MIN", "Merch", "Encore Mini Travel Mug 350ml", "Travel mug ringkas anti-tumpah untuk dibawa ke kampus atau kantor.", 99000, ptrInt64(125000), ptrStr("Promo"), "/assets/products/tumbler-mini-espresso.jpg", false, `{"cupType":"merch"}`, 28},
 	}
 
 	for _, p := range products {
 		_, err := pool.Exec(ctx, `
 			INSERT INTO products (category_id, bundle_code, product_type, name, description, price, price_discount, badge, image_url, is_favorite, visual_json, sort_order)
 			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::jsonb, $12)
-			ON CONFLICT (bundle_code) DO UPDATE SET image_url = EXCLUDED.image_url
+			ON CONFLICT (bundle_code) DO UPDATE SET
+			  name = EXCLUDED.name,
+			  description = EXCLUDED.description,
+			  image_url = EXCLUDED.image_url
 		`, catIDs[p.catCode], p.bundle, p.ptype, p.name, p.desc, p.price, p.discount, p.badge, p.img, p.fav, p.visual, p.sortOrder)
 		if err != nil {
 			return err
@@ -279,6 +282,10 @@ func seedPromosAndVouchers(ctx context.Context, pool *pgxpool.Pool) error {
 		}
 	}
 
+	// Migrate legacy voucher code if present
+	_, _ = pool.Exec(ctx, `UPDATE vouchers SET code = 'ENCORE50' WHERE code = 'KENANGAN50' AND NOT EXISTS (SELECT 1 FROM vouchers WHERE code = 'ENCORE50')`)
+	_, _ = pool.Exec(ctx, `DELETE FROM vouchers WHERE code = 'KENANGAN50'`)
+
 	vouchers := []struct {
 		code     string
 		title    string
@@ -287,7 +294,7 @@ func seedPromosAndVouchers(ctx context.Context, pool *pgxpool.Pool) error {
 		minSpend int64
 		valid    string
 	}{
-		{"KENANGAN50", "Diskon Rp15.000 Menu Kopi", "Potongan langsung Rp15.000 untuk minimal belanja Rp30.000.", 15000, 30000, "31 Des 2026"},
+		{"ENCORE50", "Diskon Rp15.000 Menu Kopi", "Potongan langsung Rp15.000 untuk minimal belanja Rp30.000.", 15000, 30000, "31 Des 2026"},
 		{"NGOPIHEMAT", "Potongan Rp5.000 Dine In & Pickup", "Berlaku untuk semua menu dengan minimal belanja Rp15.000.", 5000, 15000, "15 Des 2026"},
 		{"FUNF10", "Spesial Ruko Fünf Rp10.000", "Diskon Rp10.000 khusus order di Ruko Fünf min. Rp25.000.", 10000, 25000, "31 Des 2026"},
 	}
@@ -295,7 +302,7 @@ func seedPromosAndVouchers(ctx context.Context, pool *pgxpool.Pool) error {
 		_, err := pool.Exec(ctx, `
 			INSERT INTO vouchers (code, title, description, discount_amount, min_spend, valid_until)
 			VALUES ($1, $2, $3, $4, $5, $6)
-			ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title
+			ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description
 		`, v.code, v.title, v.desc, v.discount, v.minSpend, v.valid)
 		if err != nil {
 			return err
@@ -307,10 +314,21 @@ func seedPromosAndVouchers(ctx context.Context, pool *pgxpool.Pool) error {
 func seedSettingsAndAdmin(ctx context.Context, pool *pgxpool.Pool) error {
 	settings := map[string]string{
 		"tax_percent":        "10",
-		"qris_merchant_name": "KOPI KENANGAN RUKO FUNF",
+		"qris_merchant_name": "ENCORE COFFEE RUKO FUNF",
 		"qris_nmid":          "ID1020039485712",
 	}
 	for k, v := range settings {
+		if k == "qris_merchant_name" {
+			_, err := pool.Exec(ctx, `
+				INSERT INTO site_settings (setting_key, setting_value)
+				VALUES ($1, $2)
+				ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value
+			`, k, v)
+			if err != nil {
+				return err
+			}
+			continue
+		}
 		_, err := pool.Exec(ctx, `
 			INSERT INTO site_settings (setting_key, setting_value)
 			VALUES ($1, $2)
@@ -320,6 +338,10 @@ func seedSettingsAndAdmin(ctx context.Context, pool *pgxpool.Pool) error {
 			return err
 		}
 	}
+
+	// Migrate legacy admin & demo user emails to Encore Coffee
+	_, _ = pool.Exec(ctx, `UPDATE admin_users SET email = 'admin@encorecoffee.id', name = 'Admin Encore Ruko Fünf' WHERE email = 'admin@kopikenangan.id' AND NOT EXISTS (SELECT 1 FROM admin_users WHERE email = 'admin@encorecoffee.id')`)
+	_, _ = pool.Exec(ctx, `UPDATE users SET email = 'dafi@encorecoffee.id' WHERE email = 'dafi@kopikenangan.id' AND NOT EXISTS (SELECT 1 FROM users WHERE email = 'dafi@encorecoffee.id')`)
 
 	var count int
 	if err := pool.QueryRow(ctx, `SELECT count(*) FROM admin_users`).Scan(&count); err != nil {
@@ -332,7 +354,7 @@ func seedSettingsAndAdmin(ctx context.Context, pool *pgxpool.Pool) error {
 		}
 		_, err = pool.Exec(ctx, `
 			INSERT INTO admin_users (email, name, password_hash, role)
-			VALUES ('admin@kopikenangan.id', 'Admin Ruko Fünf', $1, 'super_admin')
+			VALUES ('admin@encorecoffee.id', 'Admin Encore Ruko Fünf', $1, 'super_admin')
 		`, hash)
 		if err != nil {
 			return err
@@ -348,7 +370,7 @@ func seedSettingsAndAdmin(ctx context.Context, pool *pgxpool.Pool) error {
 		}
 		_, err = pool.Exec(ctx, `
 			INSERT INTO users (name, email, phone, password_hash)
-			VALUES ('Dafi Christian', 'dafi@kopikenangan.id', '081234567890', $1)
+			VALUES ('Dafi Christian', 'dafi@encorecoffee.id', '081234567890', $1)
 			ON CONFLICT (email) DO NOTHING
 		`, uHash)
 		if err != nil {

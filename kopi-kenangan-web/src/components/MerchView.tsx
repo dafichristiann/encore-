@@ -18,9 +18,9 @@ export const MerchView: React.FC<Props> = ({ merchProducts, onSelectProduct }) =
           <span className="text-xs font-bold uppercase tracking-wider text-[#E7C26B]">
             Official Merchandise
           </span>
-          <h1 className="text-2xl md:text-3xl font-bold mt-1">Kenangan Tumbler & Gear</h1>
+          <h1 className="text-2xl md:text-3xl font-bold mt-1">Encore Tumbler & Gear</h1>
           <p className="text-sm text-white/75 mt-1.5 max-w-md">
-            Bawa tumblermu ke outlet Kopi Kenangan dan nikmati potongan khusus untuk setiap minuman.
+            Bawa tumblermu ke outlet Encore Coffee dan nikmati potongan khusus untuk setiap minuman.
           </p>
         </div>
         <img

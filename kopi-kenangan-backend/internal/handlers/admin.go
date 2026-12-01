@@ -212,7 +212,7 @@ func (h *AdminHandler) UpdateOrderStatus(w http.ResponseWriter, r *http.Request)
 		"ORDER_WAITING_PAYMENT": "Menunggu konfirmasi pembayaran QRIS.",
 		"ORDER_PREPARING":       "Barista Ruko Fünf sedang meracik pesananmu.",
 		"ORDER_READY":           "Silakan ambil pesanan di meja pickup Ruko Fünf.",
-		"ORDER_COMPLETED":       "Terima kasih sudah memesan di Kopi Kenangan.",
+		"ORDER_COMPLETED":       "Terima kasih sudah memesan di Encore Coffee.",
 		"ORDER_CANCELLED":       "Pesanan telah dibatalkan oleh admin.",
 	}
 	title, ok := titles[req.Status]
@@ -260,7 +260,7 @@ func (h *AdminHandler) CreateProduct(w http.ResponseWriter, r *http.Request) {
 		req.Type = "Drink"
 	}
 	if req.Image == "" {
-		req.Image = "/assets/products/kopi-kenangan-mantan.jpg"
+		req.Image = "/assets/products/encore-signature-aren.jpg"
 	}
 	var badge *string
 	if req.Badge != nil && strings.TrimSpace(*req.Badge) != "" {

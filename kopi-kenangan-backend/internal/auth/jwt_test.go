@@ -20,7 +20,7 @@ func TestPasswordAndToken(t *testing.T) {
 	secret := "test-secret"
 	tok, err := SignToken(Claims{
 		AdminID: 1,
-		Email:   "admin@kopikenangan.id",
+		Email:   "admin@encorecoffee.id",
 		Name:    "Admin",
 		Role:    "super_admin",
 		Exp:     time.Now().Add(time.Hour).Unix(),
@@ -33,7 +33,7 @@ func TestPasswordAndToken(t *testing.T) {
 	if err != nil {
 		t.Fatalf("verify token error: %v", err)
 	}
-	if claims.Email != "admin@kopikenangan.id" || claims.AdminID != 1 {
+	if claims.Email != "admin@encorecoffee.id" || claims.AdminID != 1 {
 		t.Fatalf("unexpected claims: %+v", claims)
 	}
 	if _, err := VerifyToken(tok, "wrong-secret"); err == nil {

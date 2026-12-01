@@ -77,7 +77,7 @@ export const AuthPage: React.FC<Props> = ({
   };
 
   const fillDemoAccount = () => {
-    setIdentifier('dafi@kopikenangan.id');
+    setIdentifier('dafi@encorecoffee.id');
     setPassword('kopi1234');
     setError('');
   };
@@ -241,12 +241,12 @@ export const AuthPage: React.FC<Props> = ({
       <main className="flex-1 grid grid-cols-1 lg:grid-cols-12">
         {/* Left Visual & Coffee Story Panel */}
         <section
-          aria-label="Informasi Kopi Kenangan Ruko Fünf"
+          aria-label="Informasi Encore Coffee Ruko Fünf"
           className="lg:col-span-5 relative bg-[#1F130D] text-white overflow-hidden flex flex-col justify-end min-h-[210px] sm:min-h-[250px] lg:min-h-[calc(100vh-72px)]"
         >
           <img
             src="/assets/images/auth-hero-coffee.jpg"
-            alt="Es Kopi Kenangan Mantan di meja bar kayu"
+            alt="Es Encore Aren Signature di meja bar kayu"
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           <div
@@ -356,8 +356,8 @@ export const AuthPage: React.FC<Props> = ({
                   {step === 'reset' && 'Atur Ulang Password'}
                 </h1>
                 <p className="text-sm text-[#6E7179] mt-1.5 leading-relaxed">
-                  {step === 'login' && `Kopi Kenangan · ${selectedStore.name}`}
-                  {step === 'register' && `Kopi Kenangan · ${selectedStore.name}`}
+                  {step === 'login' && `Encore Coffee · ${selectedStore.name}`}
+                  {step === 'register' && `Encore Coffee · ${selectedStore.name}`}
                   {step === 'forgot' &&
                     'Masukkan email atau nomor HP yang terdaftar untuk menemukan akun dan kode OTP.'}
                   {step === 'reset' &&
@@ -447,7 +447,7 @@ export const AuthPage: React.FC<Props> = ({
 
                 <div className="pt-4 border-t border-[var(--kk-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6E7179]">
                   <span>
-                    Baru di Kopi Kenangan?{' '}
+                    Baru di Encore Coffee?{' '}
                     <button
                       type="button"
                       onClick={() => switchMode('register')}
@@ -585,7 +585,7 @@ export const AuthPage: React.FC<Props> = ({
                 </button>
 
                 <p className="pt-4 border-t border-[var(--kk-border)] text-center text-xs text-[#6E7179]">
-                  Sudah terdaftar di Kopi Kenangan?{' '}
+                  Sudah terdaftar di Encore Coffee?{' '}
                   <button
                     type="button"
                     onClick={() => switchMode('login')}

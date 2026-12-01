@@ -299,13 +299,13 @@ export function App() {
     } else {
       const fallbackOrder: ActiveOrder = {
         id: Date.now(),
-        receipt_number: `KK-${Math.floor(100000 + Math.random() * 900000)}`,
+        receipt_number: `EC-${Math.floor(100000 + Math.random() * 900000)}`,
         outlet_name: selectedStore.name,
         mode: orderMode,
         status: 'ORDER_WAITING_PAYMENT',
         status_title: 'Menunggu Pembayaran QRIS',
         status_desc: `Scan QRIS untuk menyelesaikan pesanan di ${selectedStore.name}.`,
-        pickup_code: `KK-${Math.floor(100 + Math.random() * 900)}`,
+        pickup_code: `EC-${Math.floor(100 + Math.random() * 900)}`,
         estimate_minutes: selectedStore.waiting_time,
         discount_amount: discount,
         voucher_code: voucher?.code,

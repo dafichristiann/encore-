@@ -1,6 +1,6 @@
-# Kopi Kenangan — Ruko Fünf (Web + Admin + Golang + PostgreSQL)
+# Encore Coffee — Ruko Fünf (Web + Admin + Golang + PostgreSQL)
 
-Aplikasi web pemesanan online **Kopi Kenangan — Outlet Ruko Fünf** (Dine In & Pickup, QRIS, Voucher, Aksesibilitas Buta Warna & RGB, Autentikasi Pelanggan full-page, serta Dashboard Admin CRUD) dibangun menggunakan **React (Vite + TypeScript + Tailwind CSS)**, **Golang (`net/http`, `pgx/v5`)**, dan **PostgreSQL**.
+Aplikasi web pemesanan online **Encore Coffee — Outlet Ruko Fünf** (Dine In & Pickup, QRIS, Voucher, Aksesibilitas Buta Warna & RGB, Autentikasi Pelanggan full-page, serta Dashboard Admin CRUD) dibangun menggunakan **React (Vite + TypeScript + Tailwind CSS)**, **Golang (`net/http`, `pgx/v5`)**, dan **PostgreSQL**.
 
 ## Struktur Proyek
 
@@ -33,5 +33,5 @@ Buka `http://localhost:5173`.
 
 ## Akun Demo
 
-- **Pelanggan**: `dafi@kopikenangan.id` / `kopi1234` (No. HP: `081234567890`)
-- **Admin**: `admin@kopikenangan.id` / `admin123`
+- **Pelanggan**: `dafi@encorecoffee.id` / `kopi1234` (No. HP: `081234567890`)
+- **Admin**: `admin@encorecoffee.id` / `admin123`

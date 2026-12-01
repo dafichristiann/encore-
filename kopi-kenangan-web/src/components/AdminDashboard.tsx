@@ -38,10 +38,10 @@ const PRODUCT_IMAGE_CHOICES = [
   '/assets/products/strawbericano.jpg',
   '/assets/products/cheesecake-latte.jpg',
   '/assets/products/mocha-caramel.jpg',
-  '/assets/products/kopi-kenangan-mantan.jpg',
+  '/assets/products/encore-signature-aren.jpg',
   '/assets/products/kopi-klasik.jpg',
   '/assets/products/dua-shot-shaken.jpg',
-  '/assets/products/oatside-mantan.jpg',
+  '/assets/products/oatside-encore-aren.jpg',
   '/assets/products/hazelnut-latte.jpg',
   '/assets/products/salted-caramel-latte.jpg',
   '/assets/products/matcha-espresso.jpg',
@@ -53,7 +53,7 @@ const PRODUCT_IMAGE_CHOICES = [
   '/assets/products/mocha-chip-frappe.jpg',
   '/assets/products/cheesecake-frappe.jpg',
   '/assets/products/matcha-frappe.jpg',
-  '/assets/products/combo-duo-mantan.jpg',
+  '/assets/products/combo-duo-encore.jpg',
   '/assets/products/combo-berry-duo.jpg',
   '/assets/products/combo-ngopi-roti.jpg',
   '/assets/products/roti-gula-aren.jpg',
@@ -74,7 +74,7 @@ const STATUS_LABELS: Record<string, string> = {
 
 export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackendOnline }) => {
   const [token, setToken] = useState<string>(() => localStorage.getItem('kk_admin_token') || '');
-  const [email, setEmail] = useState('admin@kopikenangan.id');
+  const [email, setEmail] = useState('admin@encorecoffee.id');
   const [password, setPassword] = useState('admin123');
   const [authError, setAuthError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -173,7 +173,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-[#1D1D1F]">Admin Kopi Kenangan</h1>
+            <h1 className="text-lg font-bold text-[#1D1D1F]">Admin Encore Coffee</h1>
             <p className="text-xs text-[#6E7179]">Kelola Menu, Pesanan QRIS, Voucher & Outlet Ruko Fünf</p>
           </div>
         </div>
@@ -213,7 +213,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
             {loading ? 'Masuk...' : 'Masuk ke Panel Admin'}
           </button>
           <p className="text-[11px] text-center text-[#6E7179]">
-            Default akun: <code>admin@kopikenangan.id</code> / <code>admin123</code>
+            Default akun: <code>admin@encorecoffee.id</code> / <code>admin123</code>
           </p>
         </form>
       </div>
@@ -571,7 +571,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
                         price: editingProduct.price ?? 0,
                         price_discount: editingProduct.price_discount ?? null,
                         badge: editingProduct.badge ?? null,
-                        image: editingProduct.image || '/assets/products/kopi-kenangan-mantan.jpg',
+                        image: editingProduct.image || '/assets/products/encore-signature-aren.jpg',
                         is_sold_out: Boolean(editingProduct.is_sold_out),
                         is_active: editingProduct.is_active !== false,
                         sort_order: editingProduct.sort_order ?? 1,
@@ -604,7 +604,7 @@ export const AdminDashboard: React.FC<Props> = ({ onRefreshStorefront, isBackend
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src={p.image || '/assets/products/kopi-kenangan-mantan.jpg'}
+                    src={p.image || '/assets/products/encore-signature-aren.jpg'}
                     alt={p.name}
                     className="w-14 h-14 object-contain rounded-xl bg-[#FAFAFB] border border-[#EAECEF] shrink-0"
                   />

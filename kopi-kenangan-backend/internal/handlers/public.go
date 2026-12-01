@@ -443,8 +443,8 @@ func (h *PublicHandler) CreateOrder(w http.ResponseWriter, r *http.Request) {
 	}
 	taxAmount := grandTotal / 11
 
-	receipt := fmt.Sprintf("KK-%d-%04d", time.Now().Year(), rand.Intn(9000)+1000)
-	pickupCode := fmt.Sprintf("KK-%03d", rand.Intn(900)+100)
+	receipt := fmt.Sprintf("EC-%d-%04d", time.Now().Year(), rand.Intn(9000)+1000)
+	pickupCode := fmt.Sprintf("EC-%03d", rand.Intn(900)+100)
 	qrisPayload := fmt.Sprintf("00020101021226620014ID.CO.QRIS.WWW0215%s0303UME540%d5802ID5924%s6304ABCD",
 		settings["qris_nmid"], grandTotal, settings["qris_merchant_name"])
 

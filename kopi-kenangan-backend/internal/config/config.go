@@ -19,7 +19,7 @@ func Load() Config {
 	return Config{
 		DatabaseURL: getEnv("DATABASE_URL", "postgres://postgres:postgres@localhost:5432/kopi_kenangan?sslmode=disable"),
 		Port:        getEnv("PORT", "8080"),
-		JWTSecret:   getEnv("JWT_SECRET", "kopi-kenangan-ruko-funf-secret-2026"),
+		JWTSecret:   getEnv("JWT_SECRET", "encore-coffee-ruko-funf-secret-2026"),
 		CORSOrigin:  getEnv("CORS_ORIGIN", "http://localhost:5173"),
 	}
 }

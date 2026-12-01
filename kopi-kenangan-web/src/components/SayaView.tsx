@@ -293,7 +293,7 @@ export const SayaView: React.FC<Props> = ({
           {!currentUser && (
             <div className="rounded-2xl border border-dashed border-[var(--kk-red)] bg-[var(--kk-red-soft)] p-6 text-center">
               <User className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--kk-red)' }} />
-              <p className="font-bold text-[#1D1D1F] mb-1">Masuk ke Akun Kopi Kenangan</p>
+              <p className="font-bold text-[#1D1D1F] mb-1">Masuk ke Akun Encore Coffee</p>
               <p className="text-xs text-[#6E7179] mb-4">
                 Simpan riwayat pesanan, checkout lebih cepat, dan kelola profilmu di Ruko Fünf.
               </p>

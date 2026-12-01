@@ -135,13 +135,9 @@ export const ProductCupVisual: React.FC<Props> = ({ visual, name, image, classNa
         strokeWidth="1.5"
       />
 
-      {/* Signature Kopi Kenangan Red Heart on Cup */}
-      <path
-        d="M60 96 C51 89 48 80 53 76 C56.5 73.5 60 77 60 79 C60 77 63.5 73.5 67 76 C72 80 69 89 60 96Z"
-        fill="#D42C36"
-        stroke="#FFFFFF"
-        strokeWidth="1"
-      />
+      {/* Signature Encore Coffee Terracotta Emblem on Cup */}
+      <rect x="49" y="75" width="22" height="22" rx="5" fill="#B85D43" stroke="#FAF5EE" strokeWidth="1" />
+      <ellipse cx="60" cy="86" rx="5" ry="7" transform="rotate(-14 60 86)" fill="#FAF5EE" />
     </svg>
   );
 };

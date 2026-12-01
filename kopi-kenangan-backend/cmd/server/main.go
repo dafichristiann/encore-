@@ -35,7 +35,7 @@ func main() {
 	if err := db.MigrateAndSeed(ctx, pool, string(schemaBytes)); err != nil {
 		log.Fatalf("Database migration/seed failed: %v", err)
 	}
-	log.Println("PostgreSQL connected, schema migrated, and initial Kopi Kenangan data seeded.")
+	log.Println("PostgreSQL connected, schema migrated, and initial Encore Coffee data seeded.")
 
 	pub := &handlers.PublicHandler{Pool: pool}
 	adm := &handlers.AdminHandler{Pool: pool, JWTSecret: cfg.JWTSecret}
@@ -88,7 +88,7 @@ func main() {
 	}
 
 	go func() {
-		log.Printf("Kopi Kenangan Go Backend listening on http://localhost:%s", cfg.Port)
+		log.Printf("Encore Coffee Go Backend listening on http://localhost:%s", cfg.Port)
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("server error: %v", err)
 		}

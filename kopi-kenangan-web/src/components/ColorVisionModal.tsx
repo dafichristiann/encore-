@@ -12,7 +12,7 @@ interface Props {
 }
 
 const MODE_OPTIONS: { id: ColorBlindMode; label: string; desc: string }[] = [
-  { id: 'normal', label: 'Normal (Standar)', desc: 'Palet asli Kopi Kenangan' },
+  { id: 'normal', label: 'Normal (Standar)', desc: 'Palet asli Encore Coffee' },
   { id: 'protanopia', label: 'Protanopia (Merah)', desc: 'Mengganti merah dengan biru/amber kontras tinggi' },
   { id: 'deuteranopia', label: 'Deuteranopia (Hijau)', desc: 'Mengganti hijau/merah dengan biru & emas' },
   { id: 'tritanopia', label: 'Tritanopia (Biru)', desc: 'Mengganti biru/kuning dengan crimson & deep teal' },

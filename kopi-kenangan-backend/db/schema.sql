@@ -1,4 +1,4 @@
--- Kopi Kenangan Web + Admin PostgreSQL Schema
+-- Encore Coffee Web + Admin PostgreSQL Schema
 -- Mengikuti best practices PostgreSQL: bigint identity PK, text, timestamptz, check constraints, dan indexed foreign keys.
 
 CREATE TABLE IF NOT EXISTS stores (
