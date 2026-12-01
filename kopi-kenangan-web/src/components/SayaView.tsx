@@ -7,7 +7,6 @@ import {
   Clock,
   QrCode,
   Eye,
-  ShieldCheck,
   LogIn,
   LogOut,
   Edit2,
@@ -25,7 +24,6 @@ interface Props {
   orderHistory: ActiveOrder[];
   onConfirmQrisPayment: () => void;
   onOpenColorVision: () => void;
-  onOpenAdmin: () => void;
   onOpenAuth: (initialView?: 'login' | 'register' | 'forgot') => void;
   onLogout: () => void;
   onUpdateProfile: (name: string, phone: string) => Promise<void>;
@@ -79,7 +77,6 @@ export const SayaView: React.FC<Props> = ({
   orderHistory,
   onConfirmQrisPayment,
   onOpenColorVision,
-  onOpenAdmin,
   onOpenAuth,
   onLogout,
   onUpdateProfile,
@@ -234,12 +231,6 @@ export const SayaView: React.FC<Props> = ({
               className="px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 bg-[#F7F7F8] border border-[#EAECEF] text-[#1D1D1F] hover:border-[#A67C52]"
             >
               <Eye className="w-3.5 h-3.5" /> Buta Warna
-            </button>
-            <button
-              onClick={onOpenAdmin}
-              className="px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 bg-[#1D1D1F] text-white hover:opacity-90"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" /> Admin
             </button>
             {currentUser ? (
               <button

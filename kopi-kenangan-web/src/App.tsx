@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
-import { Eye, LogIn, MapPin, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, Eye, LogIn, MapPin, ShieldCheck, ShoppingBag } from 'lucide-react';
 import type {
   ActiveOrder,
   CartItem,
@@ -38,8 +38,8 @@ import { EncoreBadgeLogo, EncoreHorizontalLogo } from './components/EncoreLogo';
 const NAV_ITEMS: {
   id: NavTab;
   label: string;
-  activeIcon?: string;
-  inactiveIcon?: string;
+  activeIcon: string;
+  inactiveIcon: string;
 }[] = [
   {
     id: 'beranda',
@@ -65,10 +65,6 @@ const NAV_ITEMS: {
     activeIcon: '/assets/images/main/me_active.svg',
     inactiveIcon: '/assets/images/main/me_inactive.svg',
   },
-  {
-    id: 'admin',
-    label: 'Admin',
-  },
 ];
 
 function hexToSoftBg(hex: string): string {
@@ -80,21 +76,28 @@ function hexToSoftBg(hex: string): string {
   return `rgba(${r}, ${g}, ${b}, 0.12)`;
 }
 
-function parseRouteFromHash(): { tab: NavTab; authMode: AuthMode } {
+function parseRoute(): { tab: NavTab; authMode: AuthMode } {
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  if (path === '/admin' || path.startsWith('/admin/')) {
+    return { tab: 'admin', authMode: 'login' };
+  }
   const hash = window.location.hash.replace('#', '').toLowerCase();
+  if (hash === 'admin') return { tab: 'admin', authMode: 'login' };
   if (hash === 'masuk') return { tab: 'auth', authMode: 'login' };
   if (hash === 'daftar') return { tab: 'auth', authMode: 'register' };
   if (hash === 'lupa-akun') return { tab: 'auth', authMode: 'forgot' };
-  if (hash === 'beranda' || hash === 'menu' || hash === 'merch' || hash === 'saya' || hash === 'admin') {
+  if (hash === 'beranda' || hash === 'menu' || hash === 'merch' || hash === 'saya') {
     return { tab: hash, authMode: 'login' };
   }
   return { tab: 'menu', authMode: 'login' };
 }
 
 export function App() {
-  const initialRoute = parseRouteFromHash();
+  const initialRoute = parseRoute();
   const [activeTab, setActiveTab] = useState<NavTab>(initialRoute.tab);
-  const [returnTab, setReturnTab] = useState<NavTab>(initialRoute.tab === 'auth' ? 'menu' : initialRoute.tab);
+  const [returnTab, setReturnTab] = useState<NavTab>(
+    initialRoute.tab === 'auth' || initialRoute.tab === 'admin' ? 'menu' : initialRoute.tab
+  );
   const [isBackendOnline, setIsBackendOnline] = useState(false);
 
   const [selectedStore, setSelectedStore] = useState<Store>(SINGLE_STORE);
@@ -127,10 +130,17 @@ export function App() {
 
   const navigateTab = useCallback((tab: NavTab) => {
     setActiveTab(tab);
+    if (tab === 'admin') {
+      if (window.location.pathname !== '/admin') {
+        window.history.pushState(null, '', '/admin');
+      }
+      return;
+    }
     if (tab !== 'auth') {
       setReturnTab(tab);
-      if (window.location.hash !== `#${tab}`) {
-        window.history.pushState(null, '', `#${tab}`);
+      const nextUrl = `/#${tab}`;
+      if (window.location.pathname !== '/' || window.location.hash !== `#${tab}`) {
+        window.history.pushState(null, '', nextUrl);
       }
     }
   }, []);
@@ -138,35 +148,39 @@ export function App() {
   const openAuthPage = useCallback((mode: AuthMode = 'login') => {
     setAuthMode(mode);
     setActiveTab((prev) => {
-      if (prev !== 'auth') setReturnTab(prev);
+      if (prev !== 'auth' && prev !== 'admin') setReturnTab(prev);
       return 'auth';
     });
     const hashTarget = mode === 'register' ? '#daftar' : mode === 'forgot' ? '#lupa-akun' : '#masuk';
-    if (window.location.hash !== hashTarget) {
-      window.history.pushState(null, '', hashTarget);
+    if (window.location.pathname !== '/' || window.location.hash !== hashTarget) {
+      window.history.pushState(null, '', `/${hashTarget}`);
     }
   }, []);
 
   const handleAuthModeChange = useCallback((mode: AuthMode) => {
     setAuthMode(mode);
     const hashTarget = mode === 'register' ? '#daftar' : mode === 'forgot' ? '#lupa-akun' : '#masuk';
-    if (window.location.hash !== hashTarget) {
-      window.history.replaceState(null, '', hashTarget);
+    if (window.location.pathname !== '/' || window.location.hash !== hashTarget) {
+      window.history.replaceState(null, '', `/${hashTarget}`);
     }
   }, []);
 
   useEffect(() => {
-    const onHashChange = () => {
-      const parsed = parseRouteFromHash();
+    const syncRoute = () => {
+      const parsed = parseRoute();
       setActiveTab(parsed.tab);
       if (parsed.tab === 'auth') {
         setAuthMode(parsed.authMode);
-      } else {
+      } else if (parsed.tab !== 'admin') {
         setReturnTab(parsed.tab);
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
   }, []);
 
   const handleAuthSuccess = useCallback((token: string, user: UserProfile) => {
@@ -364,7 +378,7 @@ export function App() {
           <AuthPage
             initialMode={authMode}
             onModeChange={handleAuthModeChange}
-            onBack={() => navigateTab(returnTab === 'auth' ? 'menu' : returnTab)}
+            onBack={() => navigateTab(returnTab === 'auth' || returnTab === 'admin' ? 'menu' : returnTab)}
             backLabel={
               returnTab === 'saya'
                 ? 'Kembali ke Saya'
@@ -380,6 +394,52 @@ export function App() {
             vouchers={vouchers}
             isBackendOnline={isBackendOnline}
           />
+        </div>
+      ) : activeTab === 'admin' ? (
+        <div style={{ filter: isRgbFiltered ? 'url(#kk-rgb-filter)' : undefined }} className="flex-1 flex flex-col">
+          <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[var(--kk-border)]">
+            <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <EncoreHorizontalLogo className="h-9 md:h-10 w-auto shrink-0" />
+                <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1D1D1F] text-white text-[11px] font-bold">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Portal Admin</span>
+                </div>
+                <span className="hidden md:inline text-xs font-medium text-[#6E7179] truncate">
+                  {selectedStore.name}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={() => setIsColorModalOpen(true)}
+                  title="Preferensi Aksesibilitas Buta Warna & RGB"
+                  className="flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-xl border border-[#EAECEF] bg-white hover:bg-[#F7F7F8] text-xs font-bold text-[#1D1D1F] transition-colors cursor-pointer"
+                >
+                  <Eye className="w-4 h-4 shrink-0" style={{ color: 'var(--kk-red)' }} />
+                  <span className="hidden sm:inline">Buta Warna</span>
+                </button>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTab('menu');
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#EAECEF] bg-[#F7F7F8] hover:border-[#A67C52] text-xs font-bold text-[#1D1D1F] transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                  <span>Storefront</span>
+                </a>
+              </div>
+            </div>
+          </header>
+
+          <main className="max-w-7xl mx-auto w-full px-4 md:px-6 pt-5 pb-12 flex-1">
+            <AdminDashboard
+              onRefreshStorefront={loadFromBackend}
+              isBackendOnline={isBackendOnline}
+            />
+          </main>
         </div>
       ) : (
         <>
@@ -412,7 +472,7 @@ export function App() {
                 </div>
               </div>
 
-              {/* Desktop Navigation Tabs (Beranda, Menu, Merch, Saya, Admin) */}
+              {/* Desktop Navigation Tabs (Beranda, Menu, Merch, Saya) */}
               <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 bg-[#F7F7F8] p-1 rounded-2xl border border-[#EAECEF] shrink-0">
                 {NAV_ITEMS.map((item) => {
                   const isActive = activeTab === item.id;
@@ -420,20 +480,16 @@ export function App() {
                     <button
                       key={item.id}
                       onClick={() => navigateTab(item.id)}
-                      className={`px-2 lg:px-3.5 py-2 rounded-xl text-[11px] lg:text-xs font-bold flex items-center gap-1 lg:gap-1.5 whitespace-nowrap shrink-0 transition-all ${
+                      className={`px-2 lg:px-3.5 py-2 rounded-xl text-[11px] lg:text-xs font-bold flex items-center gap-1 lg:gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                         isActive ? 'bg-white shadow-xs' : 'text-[#6E7179] hover:text-[#1D1D1F]'
                       }`}
                       style={isActive ? { color: 'var(--kk-red)' } : undefined}
                     >
-                      {item.activeIcon ? (
-                        <img
-                          src={isActive ? item.activeIcon : item.inactiveIcon}
-                          alt=""
-                          className="w-4 h-4"
-                        />
-                      ) : (
-                        <ShieldCheck className="w-4 h-4" />
-                      )}
+                      <img
+                        src={isActive ? item.activeIcon : item.inactiveIcon}
+                        alt=""
+                        className="w-4 h-4"
+                      />
                       {item.label}
                     </button>
                   );
@@ -538,7 +594,6 @@ export function App() {
                 orderHistory={orderHistory}
                 onConfirmQrisPayment={handleConfirmQrisPayment}
                 onOpenColorVision={() => setIsColorModalOpen(true)}
-                onOpenAdmin={() => navigateTab('admin')}
                 onOpenAuth={openAuthPage}
                 onLogout={handleLogout}
                 onUpdateProfile={handleUpdateProfile}
@@ -546,16 +601,10 @@ export function App() {
                 isBackendOnline={isBackendOnline}
               />
             )}
-            {activeTab === 'admin' && (
-              <AdminDashboard
-                onRefreshStorefront={loadFromBackend}
-                isBackendOnline={isBackendOnline}
-              />
-            )}
           </main>
 
           {/* Mobile Floating Status Bar */}
-          {activeTab !== 'admin' && (totalCartCount > 0 || activeOrder) && (
+          {(totalCartCount > 0 || activeOrder) && (
             <div className="md:hidden fixed bottom-[72px] left-0 right-0 z-30 px-3">
               <div
                 onClick={() => (totalCartCount > 0 ? setIsCartOpen(true) : navigateTab('saya'))}
@@ -604,18 +653,11 @@ export function App() {
                         : undefined
                     }
                   >
-                    {item.activeIcon ? (
-                      <img
-                        src={isActive ? item.activeIcon : item.inactiveIcon}
-                        alt={item.label}
-                        className="w-6 h-6"
-                      />
-                    ) : (
-                      <ShieldCheck
-                        className="w-5 h-5"
-                        style={{ color: isActive ? 'var(--kk-red)' : '#6E7179' }}
-                      />
-                    )}
+                    <img
+                      src={isActive ? item.activeIcon : item.inactiveIcon}
+                      alt={item.label}
+                      className="w-6 h-6"
+                    />
                   </div>
                   <span
                     className={`text-[11px] mt-0.5 ${isActive ? 'font-bold' : 'font-medium text-[#6E7179]'}`}
