@@ -33,6 +33,7 @@ import { MerchView } from './components/MerchView';
 import { SayaView } from './components/SayaView';
 import { AdminDashboard } from './components/AdminDashboard';
 import { AuthPage, type AuthMode } from './components/AuthPage';
+import { EncoreBadgeLogo, EncoreHorizontalLogo } from './components/EncoreLogo';
 
 const NAV_ITEMS: {
   id: NavTab;
@@ -387,37 +388,39 @@ export function App() {
             style={{ filter: isRgbFiltered ? 'url(#kk-rgb-filter)' : undefined }}
             className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[var(--kk-border)]"
           >
-            <div className="max-w-7xl mx-auto px-4 md:px-6 h-[68px] md:h-[72px] flex items-center justify-between gap-2.5 md:gap-3">
-              {/* Brand Logo (Desktop lg+) */}
+            <div className="max-w-7xl mx-auto px-3 md:px-4 lg:px-6 h-[68px] md:h-[72px] flex items-center justify-between gap-2 lg:gap-3">
+              {/* Brand Logo */}
               <button
                 onClick={() => navigateTab('beranda')}
-                className="hidden lg:flex items-center gap-2.5 shrink-0"
+                aria-label="Encore Coffee Beranda"
+                className="flex items-center shrink-0"
               >
-                <img
-                  src="/assets/images/splash/brand_logo.svg"
-                  alt="Kopi Kenangan"
-                  className="h-8 w-auto"
-                />
+                <span className="lg:hidden">
+                  <EncoreBadgeLogo size={34} />
+                </span>
+                <span className="hidden lg:block">
+                  <EncoreHorizontalLogo height={40} />
+                </span>
               </button>
 
               {/* Single Outlet Pill — Ruko Fünf */}
-              <div className="flex-1 min-w-0 md:flex-initial md:min-w-[160px] md:max-w-xs lg:max-w-sm bg-white border border-[var(--kk-border)] rounded-2xl px-3.5 py-2 shadow-xs flex items-center gap-2.5">
+              <div className="flex-1 min-w-0 md:flex-initial md:min-w-[112px] md:max-w-[128px] lg:max-w-xs bg-white border border-[var(--kk-border)] rounded-2xl px-2.5 lg:px-3.5 py-2 shadow-xs flex items-center gap-2">
                 <MapPin className="w-4 h-4 shrink-0" style={{ color: 'var(--kk-red)' }} />
                 <div className="min-w-0">
-                  <div className="font-bold text-sm text-[#1D1D1F] truncate">{selectedStore.name}</div>
-                  <div className="text-[11px] text-[#6E7179] truncate">{selectedStore.address}</div>
+                  <div className="font-bold text-xs lg:text-sm text-[#1D1D1F] truncate">{selectedStore.name}</div>
+                  <div className="text-[10px] lg:text-[11px] text-[#6E7179] truncate">{selectedStore.address}</div>
                 </div>
               </div>
 
               {/* Desktop Navigation Tabs (Beranda, Menu, Merch, Saya, Admin) */}
-              <nav className="hidden md:flex items-center gap-1 bg-[#F7F7F8] p-1 rounded-2xl border border-[#EAECEF]">
+              <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 bg-[#F7F7F8] p-1 rounded-2xl border border-[#EAECEF] shrink-0">
                 {NAV_ITEMS.map((item) => {
                   const isActive = activeTab === item.id;
                   return (
                     <button
                       key={item.id}
                       onClick={() => navigateTab(item.id)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+                      className={`px-2 lg:px-3.5 py-2 rounded-xl text-[11px] lg:text-xs font-bold flex items-center gap-1 lg:gap-1.5 whitespace-nowrap shrink-0 transition-all ${
                         isActive ? 'bg-white shadow-xs' : 'text-[#6E7179] hover:text-[#1D1D1F]'
                       }`}
                       style={isActive ? { color: 'var(--kk-red)' } : undefined}
@@ -478,11 +481,12 @@ export function App() {
 
                 <button
                   onClick={() => setIsCartOpen(true)}
-                  className="relative px-3.5 py-2.5 rounded-2xl text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-all shrink-0"
+                  aria-label="Buka Keranjang"
+                  className="relative px-3 lg:px-3.5 py-2.5 rounded-2xl text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-all shrink-0"
                   style={{ backgroundColor: 'var(--kk-red)' }}
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span className="hidden sm:inline">
+                  <span className="hidden lg:inline">
                     {totalCartCount > 0 ? formatRupiah(totalCartPrice) : 'Keranjang'}
                   </span>
                   {totalCartCount > 0 && (

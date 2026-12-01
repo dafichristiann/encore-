@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="encore-badge-title">
+  <title id="encore-badge-title">Encore Coffee</title>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#B85D43"/>
+  <g transform="translate(13, 13) scale(0.90)">
+    <g transform="rotate(-14 128 128)">
+      <path fill="#FAF5EE" fill-rule="evenodd" d="M 128 32 C 178 32, 206 72, 206 128 C 206 184, 178 224, 128 224 C 78 224, 50 184, 50 128 C 50 72, 78 32, 128 32 Z M 124 46 C 142 74, 108 98, 128 124 C 138 110, 146 92, 134 46 Z M 86 134 L 170 134 L 170 144 A 16 16 0 0 1 170 176 L 164 176 A 38 38 0 0 1 86 156 Z"/>
+      <path fill="#FAF5EE" d="M 164 150 L 164 168 A 9 9 0 0 0 164 150 Z"/>
+    </g>
+  </g>
+</svg>

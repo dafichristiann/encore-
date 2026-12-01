@@ -25,6 +25,9 @@
 }
 
 :root {
+  --encore-terracotta: #B85D43;
+  --encore-cream: #FAF5EE;
+  --encore-espresso: #2A221E;
   --kk-red: #D42C36;
   --kk-red-dark: #B51F28;
   --kk-red-soft: #FCEBEC;

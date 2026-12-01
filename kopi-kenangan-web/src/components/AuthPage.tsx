@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { apiClient } from '../services/apiClient';
 import type { Store, UserProfile, Voucher } from '../types/api';
+import { EncoreBadgeLogo, EncoreHorizontalLogo } from './EncoreLogo';
 
 export type AuthMode = 'login' | 'register' | 'forgot';
 type InternalStep = 'login' | 'register' | 'forgot' | 'reset' | 'success';
@@ -205,11 +206,12 @@ export const AuthPage: React.FC<Props> = ({
               <ArrowLeft className="w-4 h-4" />
               <span>{backLabel}</span>
             </button>
-            <img
-              src="/assets/images/splash/brand_logo.svg"
-              alt="Kopi Kenangan"
-              className="hidden sm:block h-7 w-auto shrink-0"
-            />
+            <span className="sm:hidden">
+              <EncoreBadgeLogo size={32} />
+            </span>
+            <span className="hidden sm:block">
+              <EncoreHorizontalLogo height={36} />
+            </span>
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
